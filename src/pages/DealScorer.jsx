@@ -129,11 +129,11 @@ function QualitySlider({ value, onChange }) {
       <div style={{ position: 'relative', height: 26 }}>
         <div style={{
           position: 'absolute', top: 10, left: 0, right: 0, height: 6, borderRadius: 999,
-          background: 'linear-gradient(90deg, color-mix(in oklab, var(--lose) 18%, var(--line-2)) 0%, color-mix(in oklab, var(--warn) 18%, var(--line-2)) 45%, color-mix(in oklab, var(--accent) 18%, var(--line-2)) 70%, color-mix(in oklab, var(--win) 22%, var(--line-2)) 100%)',
+          background: 'var(--s3)',
         }} />
         <div style={{
           position: 'absolute', top: 10, left: 0, width: `${pct}%`, height: 6, borderRadius: 999,
-          background: `linear-gradient(90deg, color-mix(in oklab, var(--lose) 70%, ${tier.color}) 0%, ${tier.color} 100%)`,
+          background: tier.color,
           transition: 'width 160ms ease',
         }} />
         <div style={{ position: 'absolute', top: 10, left: 0, right: 0, height: 6, display: 'flex', justifyContent: 'space-between', pointerEvents: 'none' }}>
@@ -409,7 +409,7 @@ function AddToPipelineModal({ scorerForm, result, onClose, onAdded }) {
           ].map(({ label, value }) => (
             <div key={label}>
               <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{label}</div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: '#A50050', marginTop: 2 }}>{value}</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#C27A58', marginTop: 2 }}>{value}</div>
             </div>
           ))}
         </div>
@@ -431,7 +431,7 @@ function AddToPipelineModal({ scorerForm, result, onClose, onAdded }) {
         <div style={{ padding: '12px 20px', borderTop: '1px solid var(--line)', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
           <button onClick={onClose} style={{ background: 'none', border: '1px solid var(--line)', borderRadius: 8, padding: '8px 16px', color: 'var(--ink-2)', fontSize: 13, cursor: 'pointer' }}>Cancel</button>
           <button onClick={handleCreate} disabled={saving || !name.trim()}
-            style={{ background: name.trim() ? 'linear-gradient(135deg, #A50050, #CD545B)' : 'var(--line)', border: 'none', borderRadius: 8, padding: '8px 18px', color: name.trim() ? '#fff' : 'var(--ink-3)', fontSize: 13, fontWeight: 600, cursor: name.trim() ? 'pointer' : 'not-allowed', opacity: saving ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: 6 }}>
+            style={{ background: name.trim() ? 'var(--primary)' : 'var(--line)', border: 'none', borderRadius: 8, padding: '8px 18px', color: name.trim() ? '#fff' : 'var(--ink-3)', fontSize: 13, fontWeight: 600, cursor: name.trim() ? 'pointer' : 'not-allowed', opacity: saving ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: 6 }}>
             <Plus size={14} />
             {saving ? 'Creating…' : 'Create Lead'}
           </button>
@@ -495,7 +495,7 @@ function SaveJobModal({ result, scorerForm, onClose, onSaved }) {
           ].map(({ label, value }) => (
             <div key={label}>
               <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{label}</div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: '#A50050', marginTop: 2 }}>{value}</div>
+              <div style={{ fontSize: 15, fontWeight: 700, color: '#C27A58', marginTop: 2 }}>{value}</div>
             </div>
           ))}
         </div>
@@ -521,7 +521,7 @@ function SaveJobModal({ result, scorerForm, onClose, onSaved }) {
         <div style={{ padding: '12px 20px', borderTop: '1px solid var(--line)', display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
           <button onClick={onClose} style={{ background: 'none', border: '1px solid var(--line)', borderRadius: 8, padding: '8px 16px', color: 'var(--ink-2)', fontSize: 13, cursor: 'pointer' }}>Cancel</button>
           <button onClick={handleSave} disabled={saving}
-            style={{ background: 'linear-gradient(135deg, #A50050, #CD545B)', border: 'none', borderRadius: 8, padding: '8px 18px', color: '#fff', fontSize: 13, fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer', opacity: saving ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: 6 }}>
+            style={{ background: 'var(--primary)', border: 'none', borderRadius: 8, padding: '8px 18px', color: 'var(--on-primary)', fontSize: 13, fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer', opacity: saving ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: 6 }}>
             <Save size={14} />
             {saving ? 'Saving…' : 'Save Job'}
           </button>
@@ -727,7 +727,7 @@ export default function DealScorer() {
             <div style={{
               position: 'relative', overflow: 'hidden',
               marginTop: 18, padding: '22px 24px',
-              background: 'linear-gradient(135deg, color-mix(in oklab, var(--accent-soft) 80%, var(--panel)) 0%, color-mix(in oklab, var(--accent-soft) 50%, var(--panel)) 100%)',
+              background: 'var(--s2)',
               borderRadius: 16, border: '1px solid color-mix(in oklab, var(--accent) 12%, var(--line))',
               display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between',
               boxShadow: 'var(--shadow-1)',
@@ -796,7 +796,7 @@ export default function DealScorer() {
               ) : (
                 <button onClick={() => setShowAddModal(true)} style={{
                   flex: 1, padding: '11px', borderRadius: 12,
-                  border: 'none', background: 'var(--accent)', color: 'white',
+                  border: 'none', background: 'var(--primary)', color: 'var(--on-primary)',
                   fontWeight: 600, fontSize: 13, cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                 }}>

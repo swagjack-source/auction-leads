@@ -6,10 +6,17 @@ const { createClient } = require('@supabase/supabase-js')
 
 const DOMAIN = 'homebase-crm.netlify.app'
 
-exports.handler = async function () {
+exports.handler = async function (event) {
+  // Feeds hold client names and addresses. When CALENDAR_FEED_TOKEN is set,
+  // the URL must include ?token=<that value>.
+  const required = process.env.CALENDAR_FEED_TOKEN
+  if (required && (event?.queryStringParameters?.token || '') !== required) {
+    return { statusCode: 401, body: 'Missing or wrong feed token' }
+  }
+  // Prefer the service key (server-only) so the anon key can be locked down.
   const supabase = createClient(
-    process.env.VITE_SUPABASE_URL,
-    process.env.VITE_SUPABASE_ANON_KEY
+    process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL,
+    process.env.SUPABASE_SERVICE_KEY || process.env.VITE_SUPABASE_ANON_KEY
   )
 
   const { data, error } = await supabase.rpc('get_calendar_consults')

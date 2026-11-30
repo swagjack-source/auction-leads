@@ -166,5 +166,5 @@ export default function Inventory() {
   )
 }
 
-const btnPrimary = { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 13px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: 'white', fontWeight: 600, fontSize: 12.5, cursor: 'pointer', boxShadow: '0 1px 2px rgba(43,68,104,0.25)', fontFamily: 'inherit' }
+const btnPrimary = { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 13px', borderRadius: 10, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)', fontWeight: 600, fontSize: 12.5, cursor: 'pointer', boxShadow: '0 1px 2px rgba(43,68,104,0.25)', fontFamily: 'inherit' }
 const btnGhost   = { display: 'inline-flex', alignItems: 'center', gap: 6, padding: '7px 13px', borderRadius: 10, border: '1px solid var(--line)', background: 'var(--panel)', fontWeight: 500, fontSize: 12.5, cursor: 'pointer', color: 'var(--ink-2)', fontFamily: 'inherit' }

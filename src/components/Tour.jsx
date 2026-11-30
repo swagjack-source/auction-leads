@@ -250,7 +250,7 @@ export default function Tour({ onClose }) {
             <button onClick={next} style={{
               flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4,
               padding: '7px 12px', borderRadius: 9, border: 'none',
-              background: 'var(--accent)', color: 'white',
+              background: 'var(--primary)', color: 'var(--on-primary)',
               fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit',
             }}>
               {isLast ? 'Finish' : <><span>Next</span><ChevronRight size={13} /></>}

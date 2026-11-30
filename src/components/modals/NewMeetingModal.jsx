@@ -140,7 +140,7 @@ export default function NewMeetingModal({ onClose, onSave }) {
 
   const btnPrimary = {
     padding: '8px 16px', borderRadius: 9, border: 'none',
-    background: 'var(--accent)', color: 'white',
+    background: 'var(--primary)', color: 'var(--on-primary)',
     fontSize: 13, fontWeight: 600, cursor: 'pointer',
     opacity: valid ? 1 : 0.5, pointerEvents: valid ? 'auto' : 'none',
   }

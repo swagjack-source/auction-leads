@@ -248,7 +248,7 @@ export default function ImportDataModal({ onClose, onComplete }) {
           {done ? (
             <button
               onClick={() => { onComplete?.(); onClose() }}
-              style={{ padding: '8px 18px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: 'white', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
+              style={{ padding: '8px 18px', borderRadius: 10, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
             >
               Done
             </button>

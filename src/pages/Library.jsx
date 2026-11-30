@@ -274,7 +274,7 @@ function DocCard({ asset, onOpen, onStar, starred }) {
       {/* Avatar */}
       <div style={{
         width: 24, height: 24, borderRadius: '50%', flexShrink: 0,
-        background: 'linear-gradient(135deg,#A50050,#7A003A)',
+        background: 'var(--primary)',
         display: 'grid', placeItems: 'center',
         fontSize: 8, fontWeight: 700, color: 'white',
       }}>MR</div>

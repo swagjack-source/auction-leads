@@ -198,7 +198,7 @@ function ProjectEditPanel({ project, onClose, onSave }) {
           </button>
           <button
             onClick={handleSave} disabled={saving}
-            style={{ flex: 2, background: 'linear-gradient(135deg,#A50050,#CD545B)', border: 'none', borderRadius: 8, padding: '9px', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: saving ? 0.7 : 1 }}
+            style={{ flex: 2, background: 'var(--primary)', border: 'none', borderRadius: 8, padding: '9px', color: 'var(--on-primary)', fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: saving ? 0.7 : 1 }}
           >
             {saving ? 'Saving…' : 'Save Dates'}
           </button>
@@ -765,7 +765,7 @@ function QuickAddEventModal({ initialDate, leads, members, onClose, onSaved }) {
             </button>
             <button
               onClick={handleSave} disabled={saving}
-              style={{ flex: 2, background: 'linear-gradient(135deg,#A50050,#CD545B)', border: 'none', borderRadius: 8, padding: '9px', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: saving ? 0.7 : 1 }}
+              style={{ flex: 2, background: 'var(--primary)', border: 'none', borderRadius: 8, padding: '9px', color: 'var(--on-primary)', fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: saving ? 0.7 : 1 }}
             >
               {saving ? 'Saving…' : 'Add Event'}
             </button>
@@ -799,7 +799,7 @@ function MonthView({ projects, consults, meetings, projectEvents = [], viewDate,
         {DAY_HEADERS.map((day, i) => (
           <div key={day} style={{
             padding: '8px 0', textAlign: 'center', fontSize: 11, fontWeight: 700,
-            color: (i === 0 || i === 6) ? '#A50050' : 'var(--ink-3)',
+            color: (i === 0 || i === 6) ? '#C27A58' : 'var(--ink-3)',
             textTransform: 'uppercase', letterSpacing: '0.5px',
             borderRight: i < 6 ? '1px solid var(--line)' : 'none',
           }}>
@@ -877,13 +877,13 @@ function MonthView({ projects, consults, meetings, projectEvents = [], viewDate,
                   const capacity = activeEmployeeCount * 8
                   const utilization = capacity > 0 ? totalHours / capacity : 0
 
-                  if (utilization > 0 && utilization < 0.75)      capacityBg = 'rgba(234,243,222,0.5)' // light green #EAF3DE
-                  else if (utilization >= 0.75 && utilization < 1) capacityBg = 'rgba(250,238,218,0.5)' // light amber #FAEEDA
-                  else if (utilization >= 1)                       capacityBg = 'rgba(252,235,235,0.55)' // light red  #FCEBEB
+                  if (utilization > 0 && utilization < 0.75)      capacityBg = 'color-mix(in oklab, var(--success) 10%, transparent)' // light green #EAF3DE
+                  else if (utilization >= 0.75 && utilization < 1) capacityBg = 'color-mix(in oklab, var(--warning) 12%, transparent)' // light amber #FAEEDA
+                  else if (utilization >= 1)                       capacityBg = 'color-mix(in oklab, var(--danger) 12%, transparent)' // light red  #FCEBEB
                 }
 
                 const baseBg = isToday
-                  ? 'rgba(59,130,246,0.06)'
+                  ? 'var(--accent-subtle)'
                   : isWeekend && isCurrentMonth
                     ? 'var(--stripe)'
                     : 'transparent'
@@ -915,7 +915,7 @@ function MonthView({ projects, consults, meetings, projectEvents = [], viewDate,
                       <span style={isToday ? {
                         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                         width: 22, height: 22, borderRadius: '50%',
-                        background: '#A50050', color: '#fff', fontSize: 12, fontWeight: 800,
+                        background: '#C27A58', color: '#fff', fontSize: 12, fontWeight: 800,
                       } : {
                         fontSize: 12, fontWeight: 500,
                         color: isCurrentMonth ? 'var(--ink-2)' : 'var(--ink-3)',
@@ -1135,15 +1135,15 @@ function WeekView({ projects, consults, meetings, projectEvents = [], viewDate, 
             <div key={dayStr} style={{
               padding: '8px 0 4px', textAlign: 'center',
               borderRight: col < 6 ? '1px solid var(--line)' : 'none',
-              background: isToday ? 'rgba(59,130,246,0.06)' : 'transparent',
+              background: isToday ? 'var(--accent-subtle)' : 'transparent',
             }}>
-              <div style={{ fontSize: 10, fontWeight: 700, color: isWeekend ? '#A50050' : 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              <div style={{ fontSize: 10, fontWeight: 700, color: isWeekend ? '#C27A58' : 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 {DAY_HEADERS[date.getDay()]}
               </div>
               <div style={isToday ? {
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 width: 26, height: 26, borderRadius: '50%',
-                background: '#A50050', color: '#fff', fontSize: 14, fontWeight: 800, marginTop: 2,
+                background: '#C27A58', color: '#fff', fontSize: 14, fontWeight: 800, marginTop: 2,
               } : { fontSize: 14, fontWeight: 500, color: 'var(--ink-2)', marginTop: 2 }}>
                 {date.getDate()}
               </div>
@@ -1245,7 +1245,7 @@ function WeekView({ projects, consults, meetings, projectEvents = [], viewDate, 
                 return (
                   <div key={col} style={{
                     borderRight: col < 6 ? '1px solid var(--line)' : 'none',
-                    background: isToday ? 'rgba(59,130,246,0.06)' : isWeekend ? 'var(--stripe)' : 'transparent',
+                    background: isToday ? 'var(--accent-subtle)' : isWeekend ? 'var(--stripe)' : 'transparent',
                     padding: 3,
                   }}>
                     {hourConsults.map(c => {
@@ -1466,7 +1466,7 @@ function ExportModal({ projects, days, onClose }) {
         </div>
         <div style={{ padding: '12px 20px', borderBottom: '1px solid var(--line)', display: 'flex', gap: 8 }}>
           {[['shifts', 'Shift List (1 row per crew slot)'], ['summary', 'Project Summary']].map(([val, label]) => (
-            <button key={val} onClick={() => setMode(val)} style={{ background: mode === val ? '#A50050' : 'var(--panel)', border: `1px solid ${mode === val ? '#A50050' : 'var(--line)'}`, borderRadius: 7, padding: '6px 14px', color: mode === val ? '#fff' : 'var(--ink-2)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
+            <button key={val} onClick={() => setMode(val)} style={{ background: mode === val ? '#C27A58' : 'var(--panel)', border: `1px solid ${mode === val ? '#C27A58' : 'var(--line)'}`, borderRadius: 7, padding: '6px 14px', color: mode === val ? '#fff' : 'var(--ink-2)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
               {label}
             </button>
           ))}
@@ -1488,7 +1488,7 @@ function ExportModal({ projects, days, onClose }) {
                   <tr key={i} style={{ borderBottom: '1px solid var(--line)', background: i % 2 === 0 ? 'transparent' : 'var(--stripe)' }}>
                     <td style={{ padding: '8px 12px', color: 'var(--ink-2)' }}>{r.date}</td>
                     <td style={{ padding: '8px 12px' }}>
-                      <span style={{ background: r.role === 'Lead' ? 'rgba(165,0,80,0.2)' : 'rgba(61,122,153,0.2)', color: r.role === 'Lead' ? '#f4adc5' : '#71C5E8', borderRadius: 4, padding: '2px 7px', fontSize: 11, fontWeight: 600 }}>{r.role}</span>
+                      <span style={{ background: r.role === 'Lead' ? 'rgba(194,122,88,0.2)' : 'rgba(61,122,153,0.2)', color: r.role === 'Lead' ? '#f4adc5' : '#71C5E8', borderRadius: 4, padding: '2px 7px', fontSize: 11, fontWeight: 600 }}>{r.role}</span>
                     </td>
                     <td style={{ padding: '8px 12px', color: 'var(--ink-1)', fontWeight: 500 }}>{r.project}</td>
                     <td style={{ padding: '8px 12px', color: 'var(--ink-2)' }}>{r.address}</td>
@@ -1529,7 +1529,7 @@ function ExportModal({ projects, days, onClose }) {
           <div style={{ fontSize: 11, color: 'var(--ink-3)' }}>
             {mode === 'shifts' ? `${shiftRows.length} shift rows` : `${summaryRows.length} project-day rows`}
           </div>
-          <button onClick={downloadCSV} style={{ background: 'linear-gradient(135deg, #A50050, #CD545B)', border: 'none', borderRadius: 8, padding: '8px 18px', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button onClick={downloadCSV} style={{ background: 'var(--primary)', border: 'none', borderRadius: 8, padding: '8px 18px', color: 'var(--on-primary)', fontSize: 13, fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
             <Download size={14} />
             Download CSV
           </button>
@@ -1542,7 +1542,7 @@ function ExportModal({ projects, days, onClose }) {
 // ── Calendar sync modal ───────────────────────────────────────
 
 const FEEDS = [
-  { key: 'projects', label: 'Projects', url: 'https://homebase-crm.netlify.app/api/calendar.ics', color: '#A50050', desc: 'Projects + milestone events' },
+  { key: 'projects', label: 'Projects', url: 'https://homebase-crm.netlify.app/api/calendar.ics', color: '#C27A58', desc: 'Projects + milestone events' },
   { key: 'consults', label: 'Consults', url: 'https://homebase-crm.netlify.app/api/consults.ics', color: '#7c3aed', desc: 'Timed consult appointments' },
 ]
 
@@ -1572,7 +1572,7 @@ function FeedRow({ feed }) {
 function CalendarSyncModal({ onClose }) {
   const step = (num, text) => (
     <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginBottom: 8 }}>
-      <div style={{ width: 20, height: 20, borderRadius: '50%', background: '#A50050', color: '#fff', fontSize: 11, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 1 }}>{num}</div>
+      <div style={{ width: 20, height: 20, borderRadius: '50%', background: '#C27A58', color: '#fff', fontSize: 11, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 1 }}>{num}</div>
       <div style={{ fontSize: 13, color: 'var(--ink-2)', lineHeight: 1.5 }}>{text}</div>
     </div>
   )
@@ -1856,7 +1856,7 @@ export default function Schedule() {
 
             <button
               onClick={() => setQuickAddDate('')}
-              style={{ background: 'linear-gradient(135deg,#1D9E75,#16a34a)', border: 'none', borderRadius: 8, padding: '7px 14px', color: '#fff', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}
+              style={{ background: 'var(--primary)', border: 'none', borderRadius: 8, padding: '7px 14px', color: 'var(--on-primary)', fontSize: 12, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap' }}
             >
               <Plus size={14} />
               {!isMobile && 'Add Event'}

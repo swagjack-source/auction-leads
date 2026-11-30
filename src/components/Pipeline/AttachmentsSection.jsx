@@ -21,7 +21,7 @@ function FileTypeIcon({ mime }) {
   const s = { size: 15, strokeWidth: 1.8 }
   if (!mime) return <File {...s} color="var(--ink-3)" />
   if (mime.startsWith('image/')) return <Image {...s} color="#4A6FA5" />
-  if (mime === 'application/pdf') return <FileText {...s} color="#A50050" />
+  if (mime === 'application/pdf') return <FileText {...s} color="#C27A58" />
   if (mime.startsWith('video/')) return <Film {...s} color="#7A5CA5" />
   if (mime.startsWith('audio/')) return <Music {...s} color="#6A8A4A" />
   if (mime.includes('zip') || mime.includes('archive') || mime.includes('compressed')) return <Archive {...s} color="#C28A2A" />

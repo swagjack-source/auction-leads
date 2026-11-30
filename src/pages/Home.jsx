@@ -373,7 +373,7 @@ function HomeHero({ greeting, dateStr, stats, attentionCount, todayConsults, act
     <div style={{
       position: 'relative', overflow: 'hidden',
       padding: '26px 28px',
-      background: 'linear-gradient(135deg, color-mix(in oklab, var(--accent-soft) 75%, var(--panel)) 0%, color-mix(in oklab, var(--accent-soft-2) 40%, var(--panel)) 100%)',
+      background: 'var(--s2)',
       border: '1px solid color-mix(in oklab, var(--accent) 12%, var(--line))',
       borderRadius: 16,
       boxShadow: 'var(--shadow-1)',
@@ -668,7 +668,7 @@ function NeedsAttention({ items, scorePrompts, dismissedScorePrompts, onDismissS
                 <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
                   <button
                     onClick={() => navigate(`/scorer?lead=${p.leadId}`)}
-                    style={{ background: 'var(--accent)', color: '#fff', border: 'none', borderRadius: 7, padding: '5px 12px', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
+                    style={{ background: 'var(--primary)', color: 'var(--on-primary)', border: 'none', borderRadius: 7, padding: '5px 12px', fontSize: 12, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
                   >Score Now</button>
                   <button
                     onClick={() => onDismissScorePrompt(p.leadId)}

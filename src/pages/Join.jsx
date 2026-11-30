@@ -114,7 +114,7 @@ export default function Join() {
           <p style={{ fontSize: 14, color: 'var(--ink-3)', margin: '0 0 24px' }}>{msg.body}</p>
           <button
             onClick={() => navigate('/login')}
-            style={{ padding: '10px 20px', background: 'var(--accent)', color: 'white', border: 'none', borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
+            style={{ padding: '10px 20px', background: 'var(--primary)', color: 'var(--on-primary)', border: 'none', borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}
           >
             Go to sign in
           </button>
@@ -303,7 +303,7 @@ export default function Join() {
               className="join-submit"
               style={{
                 marginTop: 4, padding: '11px 16px',
-                background: 'var(--accent)', color: 'white',
+                background: 'var(--primary)', color: 'var(--on-primary)',
                 border: 'none', borderRadius: 10,
                 fontSize: 14, fontWeight: 600, letterSpacing: '-0.005em',
                 cursor: authLoading ? 'default' : 'pointer',

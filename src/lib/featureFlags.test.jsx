@@ -17,8 +17,9 @@ vi.mock('../lib/AuthContext', () => ({
   useAuth: () => ({ user: { email: 'test@example.com' }, organizationId: 'org-1' }),
 }))
 vi.mock('../lib/ThemeContext', () => ({
-  useTheme: () => ({ theme: 'light' }),
+  useTheme: () => ({ theme: 'light', easy: false, toggle: vi.fn(), toggleEasy: vi.fn() }),
 }))
+vi.mock('../lib/tasks', () => ({ useTaskCount: () => null }))
 
 import Sidebar from '../components/Layout/Sidebar'
 
@@ -44,17 +45,19 @@ describe('HIDDEN_ROUTES', () => {
 // ── Sidebar nav filtering ────────────────────────────────────────────────────
 
 const HIDDEN_LABELS = [
-  'Crew Schedule', 'Training', 'Library',
-  'Expenses', 'Inventory', 'Activity',
-  'Templates', 'Saved Views',
+  'Schedule', 'Training', 'Library',
+  'Expenses', 'Supplies', 'Activity',
+  'Templates', 'Saved views',
 ]
 
 const VISIBLE_LABELS = [
-  'Home', 'Pipeline', 'Contacts', 'Projects', 'Calendar', 'Partners',
+  'Today', 'Tasks', 'Pipeline', 'Contacts', 'Projects', 'Calendar', 'Network', 'CTBids',
 ]
 
 describe('Sidebar', () => {
   function renderSidebar() {
+    // open every group so hidden items would show if they weren't filtered
+    localStorage.setItem('hb-sb-groups', JSON.stringify({}))
     return render(
       <MemoryRouter>
         <Sidebar />

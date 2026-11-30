@@ -229,7 +229,7 @@ function PartnerCard({ partner, onEdit }) {
       {/* Contact actions */}
       <div style={{ display: 'flex', gap: 6, marginTop: 'auto' }}>
         {partner.phone && (
-          <a href={`tel:${partner.phone}`} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5, padding: '7px 10px', borderRadius: 8, border: 'none', background: 'var(--accent)', color: 'white', fontSize: 12, fontWeight: 600, textDecoration: 'none' }}>
+          <a href={`tel:${partner.phone}`} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5, padding: '7px 10px', borderRadius: 8, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)', fontSize: 12, fontWeight: 600, textDecoration: 'none' }}>
             <Phone size={12} strokeWidth={2} /> Call
           </a>
         )}

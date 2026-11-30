@@ -22,7 +22,7 @@ const STAGE_TINT = {
   'In Talks':          '#3E5C86',
   'Consult Scheduled': '#4A6FA5',
   'Consult Completed': '#7A5CA5',
-  'Estimate Sent':     '#A50050',
+  'Estimate Sent':     '#C27A58',
   'Project Accepted':  '#6A8A4A',
   'Project Scheduled': '#C28A2A',
   'Won':               '#2F7A55',
@@ -205,7 +205,7 @@ export default function LeadDrawer({ lead, onClose, onEdit, onMoveStatus, onChec
           <button
             key="estimate"
             onClick={() => setShowEstimateModal(true)}
-            style={primaryBtn('#A50050')}
+            style={primaryBtn('#C27A58')}
           >
             <FileText size={13} strokeWidth={1.8} /> Send Estimate
           </button>

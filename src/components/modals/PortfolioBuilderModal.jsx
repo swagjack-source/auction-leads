@@ -14,7 +14,7 @@ const SAMPLE_PROJECTS = [
 
 const drwBtnPrimary = {
   padding: '7px 12px', borderRadius: 8, border: 'none',
-  background: 'var(--accent)', color: 'white',
+  background: 'var(--primary)', color: 'var(--on-primary)',
   fontSize: 12, fontWeight: 600, cursor: 'pointer',
   display: 'inline-flex', alignItems: 'center', gap: 6,
 }
