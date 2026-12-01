@@ -13,6 +13,7 @@ const Home         = lazy(() => import('./pages/Home'))
 const Today        = lazy(() => import('./pages/Today'))
 const Tasks        = lazy(() => import('./pages/Tasks'))
 const DesignApp    = lazy(() => import('./design/DesignApp'))
+const AuthApp      = lazy(() => import('./design/AuthApp'))
 const Pipeline     = lazy(() => import('./pages/Pipeline'))
 const DealScorer   = lazy(() => import('./pages/DealScorer'))
 const CalendarPage = lazy(() => import('./pages/CalendarPage'))
@@ -277,8 +278,9 @@ export default function App() {
             <TeamProvider>
               <BrowserRouter>
                 <Routes>
-                  <Route path="/login" element={<Suspense fallback={null}><Login /></Suspense>} />
-                  <Route path="/join"  element={<Suspense fallback={null}><Join /></Suspense>} />
+                  <Route path="/login" element={<Suspense fallback={null}><AuthApp mode="signin" /></Suspense>} />
+                  <Route path="/join"  element={<Suspense fallback={null}><AuthApp mode="invite" /></Suspense>} />
+                  <Route path="/reset" element={<Suspense fallback={null}><AuthApp mode="reset" /></Suspense>} />
                   <Route path="*"      element={<PrivateRoute><DesignHost /></PrivateRoute>} />
                 </Routes>
               </BrowserRouter>

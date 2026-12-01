@@ -64,6 +64,7 @@ function seed() {
       { lot_number: 'B04', title: 'Garcia Downsizing — Centennial', current_bid: 1180, bid_count: 96, ends_at: iso(at(3, 19)), status: 'live', estimate: 1800 },
     ],
     ctbids_auctions: [{ id: 'ca1', title: 'Hendricks Estate', end_date: ymd(at(-9)), total_revenue: 6420, items_sold: 184 }],
+    organizations: [{ id: ORG, name: 'CT Denver Southeast' }],
     team_members: [
       { id: 'tm1', name: 'Anne', color: '#B79AC2', initials: 'AN' },
       { id: 'tm2', name: 'Jen', color: '#8DB4D4', initials: 'JE' },
@@ -89,7 +90,10 @@ function seed() {
   }
 }
 
-const db = seed()
+// localStorage demo-empty=1 previews a brand-new franchise with no data
+const db = (typeof localStorage !== 'undefined' && localStorage.getItem('demo-empty') === '1')
+  ? { team_members: seed().team_members, organizations: [{ id: ORG, name: 'CT Fort Collins' }] }
+  : seed()
 
 // ── Query builder ─────────────────────────────────────────────
 function getPath(row, col) {
@@ -188,20 +192,24 @@ class Query {
   }
 }
 
-const demoUser = { id: 'demo-user', email: 'demo@homebase.app', user_metadata: { full_name: 'Jack Tully' } }
+const demoUser = { id: 'demo-user', email: (typeof localStorage !== 'undefined' && localStorage.getItem('demo-admin') === '1') ? 'jacktully200@gmail.com' : 'demo@homebase.app', user_metadata: { full_name: 'Jack Tully' } }
 const demoSession = { user: demoUser, access_token: 'demo' }
 
 export const demoClient = {
   from: (t) => new Query(t),
   rpc: async (name) => {
     if (name === 'user_organization_ids') return { data: [ORG], error: null }
+    if (name === 'get_invite_by_token') return { data: { id: 'inv1', organization_id: ORG, organization_name: 'CT Denver Southeast', email: 'jen@example.com', role: 'owner', is_admin: true, expires_at: new Date(Date.now() + 6 * DAY).toISOString(), accepted_at: null }, error: null }
     return { data: null, error: null }
   },
   auth: {
-    getSession: async () => ({ data: { session: demoSession } }),
+    // localStorage demo-signed-out=1 previews the signed-out screens
+    getSession: async () => ({ data: { session: localStorage.getItem('demo-signed-out') === '1' ? null : demoSession } }),
     getUser: async () => ({ data: { user: demoUser } }),
     onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
-    signInWithPassword: async () => ({ data: { session: demoSession }, error: null }),
+    signInWithPassword: async ({ password }) => (password === 'demo1234' ? { data: { session: demoSession }, error: null } : { data: {}, error: { message: 'Invalid login credentials' } }),
+    resetPasswordForEmail: async () => ({ data: {}, error: null }),
+    updateUser: async () => ({ data: {}, error: null }),
     signUp: async () => ({ data: { session: demoSession }, error: null }),
     signOut: async () => ({ error: null }),
   },

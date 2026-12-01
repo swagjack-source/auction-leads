@@ -31,7 +31,7 @@ const attr = (x) => (x === false || x == null ? undefined : x === true ? 'true' 
 const n = (x) => (x == null || x === false ? '' : x)
 
 // ── URL ⇄ design page ─────────────────────────────────────────────
-const PAGES = ['today', 'tasks', 'inbox', 'pipeline', 'network', 'contacts', 'scorer', 'projects', 'calendar', 'schedule',
+const PAGES = ['admin', 'today', 'tasks', 'inbox', 'pipeline', 'network', 'contacts', 'scorer', 'projects', 'calendar', 'schedule',
   'ctbids', 'supplies', 'employees', 'training', 'library', 'templates', 'reviews', 'report', 'saved', 'settings']
 const pageFromPath = (p) => {
   const seg = (p || '/').split('/')[1] || 'today'
@@ -55,15 +55,30 @@ export default function DesignApp({ user, organizationId, sample = false, initia
       setData(d)
       setLoadError(null)
       const inst = ref.current
-      if (inst) { inst.state = { ...inst.state, tkDone: d.tkDone }; force() }
+      if (inst) {
+        const extra = {}
+        // brand-new franchise: open first-login setup once
+        let seen = true
+        try { seen = !organizationId || localStorage.getItem(`hb-setup-done:${organizationId}`) === '1' } catch { /* ignore */ }
+        if (!seen && d.empty.pipeline && d.empty.projects && !inst._obShown) { extra.obOn = true; extra.obStep = 0; inst._obShown = true }
+        if (inst.state.page === 'admin' && !d.isAdmin) extra.page = 'today'
+        // the Today setup card is only for franchises still setting up
+        if (!(d.empty.pipeline && d.empty.projects) || seen) extra.suHide = true
+        inst.state = { ...inst.state, tkDone: d.tkDone, ...extra }; force()
+      }
     } catch (e) {
       logger.error('Homebase live data failed to load', e)
       setLoadError(e?.message || 'Could not load your data.')
     }
-  }, [sample, user])
+  }, [sample, user, organizationId])
 
   // Persist side effects of design state changes (tasks checked off, etc.)
   const onChange = useCallback((prev, next) => {
+    if (next.page === 'admin' && dataRef.current && !dataRef.current.isAdmin) { ref.current.state = { ...ref.current.state, page: 'today' }; return }
+    // first-login setup: remember when it's finished or closed
+    if (prev.obOn && !next.obOn && organizationId) {
+      try { localStorage.setItem(`hb-setup-done:${organizationId}`, '1') } catch { /* ignore */ }
+    }
     if (prev.easy !== next.easy || prev.theme !== next.theme || prev.sbCollapsed !== next.sbCollapsed || prev.navClosed !== next.navClosed) {
       try { localStorage.setItem('hb-view', JSON.stringify({ easy: next.easy, theme: next.theme, sbCollapsed: next.sbCollapsed, navClosed: next.navClosed })) } catch { /* ignore */ }
     }
@@ -109,6 +124,17 @@ export default function DesignApp({ user, organizationId, sample = false, initia
       return true
     }
     if (name === 'addTask') { addTaskFromInput(); return true }
+    if (name === 'emptyPrimary' || name === 'emptySecondary') {
+      const inst = ref.current
+      const primary = name === 'emptyPrimary'
+      if (arg === 'pipeline') { if (primary) setOverlay({ kind: 'newLead' }); else window.location.href = '/classic/pipeline'; return true }
+      if (arg === 'contacts') { setOverlay({ kind: 'contact', row: null }); return true }
+      if (arg === 'tasks') { document.querySelector('input[aria-label="New task"]')?.focus(); return true }
+      if (arg === 'projects' && primary) { inst.setState({ page: 'scorer' }); return true }
+      if (arg === 'network') { inst.setState(primary ? { nkAdd: true } : { page: 'calendar', calAdd: true }); return true }
+      if (arg === 'calendar' && primary) { inst.setState({ calAdd: true }); return true }
+      return true
+    }
     return false
   }, [addTaskFromInput])
 
@@ -142,6 +168,21 @@ export default function DesignApp({ user, organizationId, sample = false, initia
     window.addEventListener('popstate', pop)
     return () => { window.removeEventListener('hb:tasks-changed', h); window.removeEventListener('popstate', pop) }
   }, [load, inst])
+
+  // ⌘K / Ctrl+K opens search anywhere; Esc closes; Enter opens the top result
+  useEffect(() => {
+    const h = (e) => {
+      const st = inst.state
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); inst.setState({ srch: true }); return }
+      if (!st.srch) return
+      if (e.key === 'Escape') { e.preventDefault(); inst.setState({ srch: false, srchQ: '' }) }
+      if (e.key === 'Enter') { e.preventDefault(); inst.renderVals().sr.groups?.[0]?.items?.[0]?.go() }
+    }
+    document.addEventListener('keydown', h)
+    return () => document.removeEventListener('keydown', h)
+  }, [inst])
+  // focus the search box when it opens
+  useEffect(() => { if (inst.state.srch) document.querySelector('input[aria-label="Search Homebase"]')?.focus() })
 
   // Enter in the "New task" box adds it
   useEffect(() => {

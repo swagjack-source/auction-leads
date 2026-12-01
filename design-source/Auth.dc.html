@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Homebase — Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@400&amp;display=swap">
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+button{font-family:inherit;cursor:pointer;transition:background-color 180ms cubic-bezier(0.2,0.8,0.2,1),color 180ms cubic-bezier(0.2,0.8,0.2,1)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #3b95ff;outline-offset:2px}
+.hb-scroll{scrollbar-width:thin}
+[data-theme="dark"] .hb-scroll{scrollbar-color:#3a3a3c transparent}
+[data-theme="light"] .hb-scroll{scrollbar-color:#c7c7cc transparent}
+.pj{cursor:pointer;transition:background-color 180ms cubic-bezier(0.2,0.8,0.2,1)}
+.pj:hover,.pj:focus-within{z-index:10 !important}
+.pj .crew{display:none}
+.pj:hover .crew,.pj:focus-within .crew,.pj:focus .crew{display:flex}
+[data-theme="dark"] .pj:hover{background:#48484a !important}
+[data-theme="light"] .pj:hover{background:#d8d8dc !important}
+.q{display:block;width:100%;height:100%;position:relative;overflow:hidden;background:var(--qb)}
+.q::before{content:"";position:absolute;inset:0;background:var(--qf);transition:transform 420ms cubic-bezier(0.2,0.8,0.2,1)}
+.s-circle::before{inset:20%;border-radius:50%}
+.s-ring::before{inset:16%;border-radius:50%}.s-ring::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--qb)}
+.s-pill::before{inset:34% 14%;border-radius:999px}
+.s-sq::before{inset:22%;border-radius:2px}
+.s-diamond::before{inset:26%;transform:rotate(45deg)}
+.s-tri::before{clip-path:polygon(50% 18%,84% 82%,16% 82%)}
+.s-half::before{top:50%;border-radius:999px 999px 0 0}
+.tile{display:block;flex:none;border-radius:6px;overflow:hidden}
+.q-play:hover .q::before{transform:rotate(90deg)}
+.q-play:hover .s-diamond::before{transform:rotate(135deg)}
+@media (prefers-reduced-motion: reduce){button,.pj{transition:none}}
+[data-easy="on"] [style*="font-size: 12px"]{font-size:14px!important;line-height:22px!important}[data-easy="on"] [style*="font-size:12px"]{font-size:14px!important;line-height:22px!important}[data-easy="on"] [style*="font-size: 14px"]{font-size:16px!important;line-height:26px!important}[data-easy="on"] [style*="font-size:14px"]{font-size:16px!important;line-height:26px!important}[data-easy="on"] [style*="font-size: 16px"]{font-size:17px!important;line-height:28px!important}[data-easy="on"] [style*="font-size:16px"]{font-size:17px!important;line-height:28px!important}[data-easy="on"] [style*="flex-direction: column"]{row-gap:4px}[data-easy="on"] [style*="flex-direction:column"]{row-gap:4px}
+</style>
+</helmet>
+<div data-theme="{{mode}}" data-easy="{{easyAttr}}" style="min-height: 100vh; display: flex; flex-direction: column; background: {{t.bg}}; color: {{t.text1}}; font-size: 14px; line-height: 20px">
+<header style="height: 64px; padding: 0 32px; display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="display: grid; grid-template-columns: repeat(2, 14px); flex: none"><span style="width: 14px; height: 14px; display: block"><i class="q s-{{sh.Leads.s}}" style="--qb: {{sh.Leads.b}}; --qf: {{sh.Leads.f}}"></i></span><span style="width: 14px; height: 14px; display: block"><i class="q s-{{sh.Projects.s}}" style="--qb: {{sh.Projects.b}}; --qf: {{sh.Projects.f}}"></i></span><span style="width: 14px; height: 14px; display: block"><i class="q s-{{sh.Auctions.s}}" style="--qb: {{sh.Auctions.b}}; --qf: {{sh.Auctions.f}}"></i></span><span style="width: 14px; height: 14px; display: block"><i class="q s-{{sh.Money.s}}" style="--qb: {{sh.Money.b}}; --qf: {{sh.Money.f}}"></i></span></span><span style="font-size: 17px; font-weight: 600">Homebase</span><span style="flex: 1"></span>
+<button onClick="{{toggleEasy}}" role="switch" aria-checked="{{easyOn}}" style="display: inline-flex; align-items: center; gap: 12px; height: 40px; padding: 0 8px 0 16px; border-radius: 9999px; border: none; background: {{t.s3}}; color: {{t.text1}}; font-size: 14px; font-weight: 500">Bigger text<span aria-hidden="true" style="position: relative; width: 44px; height: 24px; border-radius: 9999px; background: {{track}}"><span style="position: absolute; top: 2px; left: {{knob}}; width: 20px; height: 20px; border-radius: 9999px; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2)"></span></span></button>
+<button onClick="{{toggleTheme}}" aria-label="Light or dark" style="width: 40px; height: 40px; border-radius: 9999px; border: none; background: transparent; color: {{t.text2}}; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg></button></header>
+<main style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px 64px; gap: 24px">
+<section style="width: 100%; max-width: 440px; box-sizing: border-box; padding: 32px; border-radius: 22px; background: {{t.s1}}; border: 1px solid {{t.border}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; gap: 24px">
+
+<sc-if value="{{a.signin}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.015em">Sign in</h1><p style="margin: 0; font-size: 16px; line-height: 24px; color: {{t.text2}}">Welcome back. Use the email your invite came to.</p></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; line-height: 20px; font-weight: 500">Email</span><input type="email" value="[Email]"  style="height: 48px; box-sizing: border-box; border: 1px solid {{t.borderStrong}}; border-radius: 12px; padding: 0 16px; background: {{t.s1}}; color: {{t.text1}}; font: inherit; font-size: 16px; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: center"><span style="flex: 1; font-size: 14px; line-height: 20px; font-weight: 500">Password</span><button onClick="{{a.goForgot}}" style="border: none; background: transparent; padding: 0; color: {{t.text1}}; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">Forgot password?</button></span><span style="position: relative; display: block"><input type="{{a.pwType}}" value="password1" aria-invalid="{{a.errOn}}" style="height: 48px; box-sizing: border-box; border: 1px solid {{t.borderStrong}}; border-radius: 12px; padding: 0 16px; background: {{t.s1}}; color: {{t.text1}}; font: inherit; font-size: 16px; width: 100%; padding-right: 72px; {{a.pwCss}}"><button onClick="{{a.toggleShow}}" style="position: absolute; right: 8px; top: 8px; height: 32px; padding: 0 12px; border-radius: 9999px; border: none; background: transparent; color: {{t.text1}}; font-size: 14px; font-weight: 600">{{a.showLabel}}</button></span>
+<sc-if value="{{a.err}}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 20px; font-weight: 500; color: {{a.red}}"><span aria-hidden="true" style="width: 20px; height: 20px; flex: none; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; background: {{a.red}}; color: {{t.bg}}; font-size: 12px; font-weight: 700">!</span>That password doesn’t match. Try again, or reset it.</span></sc-if></label>
+<label style="display: flex; align-items: center; gap: 12px; font-size: 16px"><button onClick="{{a.toggleKeep}}" role="checkbox" aria-checked="{{a.keepOn}}" style="width: 24px; height: 24px; flex: none; border-radius: 6px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; {{a.keepCss}}">{{a.keepMark}}</button>Keep me signed in on this computer</label></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><button onClick="{{a.signIn}}" style="height: 48px; padding: 0 24px; border-radius: 9999px; border: none; font-size: 16px; font-weight: 600; white-space: nowrap; width: 100%; background: {{t.primary}}; color: {{t.onPrimary}}">Sign in</button>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; color: {{t.text2}}"><span style="flex: 1; height: 1px; background: {{t.border}}"></span>or<span style="flex: 1; height: 1px; background: {{t.border}}"></span></div>
+<button style="height: 48px; padding: 0 24px; border-radius: 9999px; border: none; font-size: 16px; font-weight: 600; white-space: nowrap; width: 100%; font-weight: 500; background: {{t.s3}}; color: {{t.text1}}">Sign in with Google</button></div>
+</sc-if>
+
+<sc-if value="{{a.forgot}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.015em">Reset your password</h1><p style="margin: 0; font-size: 16px; line-height: 24px; color: {{t.text2}}">Type your email and we’ll send you a link to make a new one.</p></div>
+<label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; line-height: 20px; font-weight: 500">Email</span><input type="email" value="[Email]"  style="height: 48px; box-sizing: border-box; border: 1px solid {{t.borderStrong}}; border-radius: 12px; padding: 0 16px; background: {{t.s1}}; color: {{t.text1}}; font: inherit; font-size: 16px; width: 100%"></label>
+<button onClick="{{a.send}}" style="height: 48px; padding: 0 24px; border-radius: 9999px; border: none; font-size: 16px; font-weight: 600; white-space: nowrap; width: 100%; background: {{t.primary}}; color: {{t.onPrimary}}">Send reset link</button>
+<button onClick="{{a.goSignin}}" style="border: none; background: transparent; padding: 0; color: {{t.text1}}; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; align-self: center">Back to sign in</button>
+</sc-if>
+
+<sc-if value="{{a.sent}}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; background: {{t.s3}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 6 9-6"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.015em">Check your email</h1><p style="margin: 0; font-size: 16px; line-height: 24px; color: {{t.text2}}">We sent a reset link to [Email]. It works for 1 hour. If you don’t see it in a few minutes, check your spam folder.</p></div>
+<button onClick="{{a.resend}}" style="height: 48px; padding: 0 24px; border-radius: 9999px; border: none; font-size: 16px; font-weight: 600; white-space: nowrap; width: 100%; font-weight: 500; background: {{t.s3}}; color: {{t.text1}}">{{a.resendLabel}}</button>
+<button onClick="{{a.goSignin}}" style="border: none; background: transparent; padding: 0; color: {{t.text1}}; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; align-self: center">Back to sign in</button>
+</sc-if>
+
+<sc-if value="{{a.invite}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 12px; background: {{t.s2}}"><span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; background: {{t.s3}}; font-size: 14px; font-weight: 600">AN</span><span style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; line-height: 22px; font-weight: 600">Anne invited you</span><span style="font-size: 14px; line-height: 20px; color: {{t.text2}}">Caring Transitions Denver Southeast</span></span><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: {{t.s3}}">Full access</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.015em">Welcome, Jen</h1><p style="margin: 0; font-size: 16px; line-height: 24px; color: {{t.text2}}">Make a password and you’re in. Anne already set up the business, so there’s nothing else to do.</p></div>
+<div style="display: flex; flex-direction: column; gap: 16px"><label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; line-height: 20px; font-weight: 500">Your name</span><input type="text" value="Jen"  style="height: 48px; box-sizing: border-box; border: 1px solid {{t.borderStrong}}; border-radius: 12px; padding: 0 16px; background: {{t.s1}}; color: {{t.text1}}; font: inherit; font-size: 16px; width: 100%"></label><label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; line-height: 20px; font-weight: 500">Email</span><input type="email" value="[Email]" readonly style="height: 48px; box-sizing: border-box; border: 1px solid {{t.borderStrong}}; border-radius: 12px; padding: 0 16px; background: {{t.s1}}; color: {{t.text1}}; font: inherit; font-size: 16px; width: 100%; background: {{t.s2}}; color: {{t.text2}}"></label>
+<label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; line-height: 20px; font-weight: 500">Make a password</span><input type="password" value="{{a.newPw}}" style="height: 48px; box-sizing: border-box; border: 1px solid {{t.borderStrong}}; border-radius: 12px; padding: 0 16px; background: {{t.s1}}; color: {{t.text1}}; font: inherit; font-size: 16px; width: 100%"></label>
+<ul aria-label="Password rules" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{a.rules}}" as="r" hint-placeholder-count="2"><li style="display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; {{r.css}}"><span aria-hidden="true" style="width: 20px; height: 20px; flex: none; border-radius: 9999px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; {{r.dot}}">{{r.mark}}</span>{{r.t}}</li></sc-for></ul></div>
+<button style="height: 48px; padding: 0 24px; border-radius: 9999px; border: none; font-size: 16px; font-weight: 600; white-space: nowrap; width: 100%; background: {{t.primary}}; color: {{t.onPrimary}}">Join Homebase</button>
+<span style="font-size: 12px; line-height: 16px; color: {{t.text2}}; text-align: center">This invite expires in 7 days.</span>
+</sc-if>
+</section>
+<sc-if value="{{a.signin}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; line-height: 20px; color: {{t.text2}}; text-align: center">New to Homebase? Your franchise owner sends you an invite.<br>Trouble signing in? Call Jack, weekdays 8 to 5.</p></sc-if>
+</main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { scr: 'signin', err: false, show: false, keep: true, theme: null, easy: false, resent: false }; }
+  renderVals() {
+    const s = this.state;
+    const mode = s.theme || this.props.theme || 'light';
+    const D = { bg:'#0F0D0A', s1:'#1E1B17', s2:'#2A2620', s3:'#3A352D', border:'#322D26', borderStrong:'#7A7367', text1:'#F7F3EC', text2:'#B8B1A4', primary:'#F7F3EC', onPrimary:'#0F0D0A', shadow:'0 20px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08)' };
+    const L = { bg:'#FBF8F2', s1:'#FFFFFF', s2:'#F3EEE4', s3:'#E8E1D3', border:'#E4DDCF', borderStrong:'#8A8272', text1:'#1A1712', text2:'#5F584C', primary:'#1A1712', onPrimary:'#FFFFFF', shadow:'0 20px 60px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06)' };
+    const t0 = mode === 'dark' ? D : L;
+    const t = s.easy ? { ...t0, text2: mode === 'dark' ? '#D6D0C4' : '#3F3A31', border: mode === 'dark' ? '#463F35' : '#D6CDBB' } : t0;
+    const red = mode === 'dark' ? '#ff6961' : '#d70015', green = mode === 'dark' ? '#30d158' : '#1e7b34';
+    const QD = { Leads:['#43261C','#D48A6A'], Projects:['#33243A','#B79AC2'], Auctions:['#3D2F12','#D8AE55'], Money:['#3A3226','#D9C7A3'] };
+    const QL = { Leads:['#F2DACE','#B96A48'], Projects:['#E7DCEC','#8A6A98'], Auctions:['#F3E4BE','#B48A2C'], Money:['#EADFC8','#A98F5E'] };
+    const SHAPE = { Leads:'circle', Projects:'sq', Auctions:'tri', Money:'half' };
+    const sh = {}; Object.keys(SHAPE).forEach(k => { const c = (mode === 'dark' ? QD : QL)[k]; sh[k] = { b: c[0], f: c[1], s: SHAPE[k] }; });
+    const pw = s.newPw === undefined ? 'blue-house' : s.newPw;
+    const accent = mode === 'dark' ? '#0a84ff' : '#0071e3';
+    const a = {
+      signin: s.scr === 'signin', forgot: s.scr === 'forgot', sent: s.scr === 'sent', invite: s.scr === 'invite',
+      goForgot: () => this.setState({ scr: 'forgot', err: false }), goSignin: () => this.setState({ scr: 'signin', resent: false }),
+      send: () => this.setState({ scr: 'sent' }), resend: () => this.setState({ resent: true }), resendLabel: s.resent ? 'Sent again ✓' : 'Send it again',
+      signIn: () => this.setState({ err: true }), err: !!s.err, errOn: s.err ? 'true' : 'false', red,
+      pwCss: s.err ? 'border:2px solid ' + red + ';padding-left:15px' : '', pwType: s.show ? 'text' : 'password', showLabel: s.show ? 'Hide' : 'Show', toggleShow: () => this.setState({ show: !s.show }),
+      keepOn: s.keep ? 'true' : 'false', keepMark: s.keep ? '✓' : '', toggleKeep: () => this.setState({ keep: !s.keep }),
+      keepCss: s.keep ? 'border:none;background:' + t.primary + ';color:' + t.onPrimary : 'border:1.5px solid ' + t.borderStrong + ';background:transparent;color:transparent',
+      newPw: pw,
+      rules: [['At least 8 characters', pw.length >= 8], ['Not the same as your email', true]].map(([tx, ok]) => ({ t: tx, mark: ok ? '✓' : '', css: ok ? 'color:' + green + ';font-weight:600' : 'color:' + t.text2,
+        dot: ok ? 'background:' + green + ';color:' + t.bg : 'border:1.5px solid ' + t.borderStrong }))
+    };
+    return { mode, t, sh, a, easyAttr: s.easy ? 'on' : 'off', easyOn: s.easy ? 'true' : 'false', track: s.easy ? accent : t.s3, knob: s.easy ? '22px' : '2px',
+      toggleEasy: () => this.setState({ easy: !s.easy }), toggleTheme: () => this.setState({ theme: mode === 'dark' ? 'light' : 'dark' }) };
+  }
+}
+</script>
+</body>
+</html>

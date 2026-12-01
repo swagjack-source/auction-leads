@@ -35,12 +35,23 @@ const typeOf = (jt) => {
 const PAGE_OF = (link) => (link || '').split('?')[0].replace(/^\//, '') || 'today'
 const PAGE_FIX = { partners: 'network', calendar: 'calendar', projects: 'projects', pipeline: 'pipeline', ctbids: 'ctbids', '': 'tasks' }
 
+const ADMIN_EMAILS = ['jacktully200@gmail.com']
+export const isAdminUser = (user) => ADMIN_EMAILS.includes(String(user?.email || '').toLowerCase())
+
+async function fetchAdmin() {
+  const { data: { session } } = await supabase.auth.getSession()
+  const res = await fetch('/api/admin-franchises', { headers: { Authorization: `Bearer ${session?.access_token || ''}` } })
+  const body = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(body.error || `Admin data failed (${res.status})`)
+  return body.rows || []
+}
+
 export async function fetchLive({ user }) {
   const today = new Date(); today.setHours(0, 0, 0, 0)
   const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7))
   const sunday = new Date(monday.getTime() + 6 * DAY)
 
-  const [tasks, leadsR, projR, evR, peR, ctR, ptR, tmR] = await Promise.all([
+  const [tasks, leadsR, projR, evR, peR, ctR, ptR, tmR, orgR] = await Promise.all([
     fetchTaskData(),
     supabase.from('leads').select('*').in('status', ACTIVE).order('created_at', { ascending: false }).limit(500),
     supabase.from('leads').select('*').in('status', PROJECT).order('updated_at', { ascending: false }).limit(300),
@@ -49,7 +60,9 @@ export async function fetchLive({ user }) {
     supabase.from('contacts').select('*').order('name').limit(1000),
     supabase.from('partners').select('*').order('contact_name').limit(500),
     supabase.from('team_members').select('*').order('name'),
+    supabase.from('organizations').select('id, name').limit(1),
   ])
+  const orgName = orgR?.data?.[0]?.name || ''
   if (leadsR.error) throw leadsR.error
 
   const leads = leadsR.data || []
@@ -241,7 +254,51 @@ export async function fetchLive({ user }) {
   // ── People ───────────────────────────────────────────────
   const ST_PPL = team.map(m => [initials(m.name), m.name, m.role || 'Team', m.access_level || 'Full', ''])
 
+  // ── Empty states (a brand-new franchise) ────────────────
+  const empty = {
+    pipeline: !leadsAll.length, projects: !projRows.length, calendar: !events.length && !onSite.length,
+    network: !NKP.length, contacts: !CT.length, tasks: !TK.length, inbox: true, ctbids: !(tasks.lots || []).length,
+  }
+
+  // ── Search (⌘K) ─────────────────────────────────────────
+  const place = (a) => String(a || '').split(',').slice(-2, -1)[0]?.trim() || ''
+  const SR = [
+    ...leads.map(l => ['Leads', l.name || 'Unnamed', [place(l.address) || l.zip_code, l.status].filter(Boolean).join(' · '), 'Lead', 'lead', l.id]),
+    ...projRows.map(p => ['Projects', p.name || 'Unnamed', [place(p.address), p.status].filter(Boolean).join(' · '), 'Job', 'projects']),
+    ...partners.map(p => ['Partners', p.contact_name || p.business_name, p.business_name || '', 'Partner', 'network']),
+    ...contacts.map(c => ['Team', c.name, [c.company, c.category].filter(Boolean).join(' · '), 'Contact', 'contacts']),
+  ].filter(x => x[1])
+
+  // ── Admin (Homebase owner only) ─────────────────────────
+  const isAdmin = isAdminUser(user)
+  let FR = null, admKpis = null, admError = null
+  if (isAdmin) {
+    try {
+      const rows = await fetchAdmin()
+      FR = rows.map(r => [r.id, r.name, r.owners, r.plan, r.steps, r.users, r.seen, r.status, r.mrr, r.joined])
+      const by = (st) => rows.filter(r => r.status === st).length
+      admKpis = [
+        { label: 'Franchises', value: String(rows.length), note: `${rows.filter(r => r.newThisMonth).length} joined this month`, noteCss: '' },
+        { label: 'Paying', value: '—', note: 'Billing isn’t set up yet', noteCss: '' },
+        { label: 'Monthly revenue', value: '—', note: 'Billing isn’t set up yet', noteCss: '' },
+        { label: 'Need you', value: String(by('stuck')), note: by('stuck') ? `${by('stuck')} stuck in setup` : 'Nobody is stuck', noteCss: by('stuck') ? 'color:#ff6961;font-weight:600' : '' },
+      ]
+    } catch (e) {
+      admError = e.message
+      FR = []
+      admKpis = [{ label: 'Franchises', value: '—', note: admError, noteCss: 'color:#ff6961;font-weight:600' }]
+    }
+  }
+  const FWHY = {
+    active: ['All good', 'Signed in this week and has leads in Homebase.', 'Send a check-in'],
+    setup: ['Setting up', 'Has started setup but hasn’t finished every step yet.', 'Send a nudge'],
+    stuck: ['Stuck in setup', 'Hasn’t been active for over a week and setup isn’t finished.', 'Send a setup reminder'],
+    failed: ['Payment failed', 'Billing isn’t set up yet.', 'Email about billing'],
+    invited: ['Invite sent', 'Nobody from this franchise has signed in yet.', 'Resend invite'],
+  }
+
   return {
+    empty, SR, isAdmin, FR, admKpis, FWHY, orgName, firstName: first(userName) ? first(userName)[0].toUpperCase() + first(userName).slice(1) : '',
     userName: userName || 'You', userInitials: initials(userName),
     kpis, projKpis, monday, TK, tkDone, whos: [...new Set([...team.map(m => m.name), ...TK.map(t => t.who)].filter(Boolean))].slice(0, 5), leadsAll, projects, running, LOADS, td, EV, CPROJ, COFF, CT, NKP,
     ST_PPL: ST_PPL.length ? ST_PPL : null,

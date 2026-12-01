@@ -168,6 +168,6 @@ const __s = (f) => { try { return f() } catch { return undefined } }
 export function renderDesign(__v, __css, __attr, __n) {
   const { %s } = __v
   return (<>
-''' % open(os.environ.get('DC_KEYS', '/tmp/dc/keys.txt')).read().strip().replace(',', ', ')
+''' % open(os.environ['DC_KEYS']).read().strip().replace(',', ', ')
 open(sys.argv[2], 'w').write(header + jsx + '\n  </>)\n}\n')
 print('ok', len(jsx))
