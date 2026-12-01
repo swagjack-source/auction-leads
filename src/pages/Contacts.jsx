@@ -36,7 +36,7 @@ const fieldErrText = {
 
 const EMPTY = { name: '', company: '', type: 'Partner', phone: '', email: '', address: '', notes: '' }
 
-function ContactModal({ contact, onClose, onSave, onSaveAnother }) {
+export function ContactModal({ contact, onClose, onSave, onSaveAnother }) {
   const isNew = !contact.id
   const isMobile = useIsMobile()
   const [form, setForm] = useState({ ...EMPTY, ...contact })

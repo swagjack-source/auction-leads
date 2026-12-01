@@ -12,6 +12,7 @@ import Sidebar from './components/Layout/Sidebar'
 const Home         = lazy(() => import('./pages/Home'))
 const Today        = lazy(() => import('./pages/Today'))
 const Tasks        = lazy(() => import('./pages/Tasks'))
+const DesignApp    = lazy(() => import('./design/DesignApp'))
 const Pipeline     = lazy(() => import('./pages/Pipeline'))
 const DealScorer   = lazy(() => import('./pages/DealScorer'))
 const CalendarPage = lazy(() => import('./pages/CalendarPage'))
@@ -33,7 +34,7 @@ const Login        = lazy(() => import('./pages/Login'))
 const Join         = lazy(() => import('./pages/Join'))
 import { TeamProvider } from './lib/TeamContext'
 import { ThemeProvider } from './lib/ThemeContext'
-import { AuthProvider } from './lib/AuthContext'
+import { AuthProvider, useAuth } from './lib/AuthContext'
 import { useIsMobile } from './hooks/useIsMobile'
 import './index.css'
 
@@ -256,13 +257,44 @@ function AppLayout() {
   )
 }
 
+// The redesigned app (generated from the Homebase design file).
+function DesignHost() {
+  const { user, organizationId } = useAuth()
+  return (
+    <Suspense fallback={null}>
+      <DesignApp user={user} organizationId={organizationId} />
+    </Suspense>
+  )
+}
+
 export default function App() {
+  const classic = typeof location !== 'undefined' && location.pathname.startsWith('/classic')
+  if (!classic) {
+    return (
+      <ErrorBoundary>
+        <ThemeProvider>
+          <AuthProvider>
+            <TeamProvider>
+              <BrowserRouter>
+                <Routes>
+                  <Route path="/login" element={<Suspense fallback={null}><Login /></Suspense>} />
+                  <Route path="/join"  element={<Suspense fallback={null}><Join /></Suspense>} />
+                  <Route path="*"      element={<PrivateRoute><DesignHost /></PrivateRoute>} />
+                </Routes>
+              </BrowserRouter>
+            </TeamProvider>
+          </AuthProvider>
+        </ThemeProvider>
+      </ErrorBoundary>
+    )
+  }
+  // Previous app, kept at /classic/* while features move into the new design.
   return (
     <ErrorBoundary>
       <ThemeProvider>
         <AuthProvider>
           <TeamProvider>
-            <BrowserRouter>
+            <BrowserRouter basename="/classic">
               <ErrorBoundary>
                 <Routes>
                   <Route path="/login" element={<Suspense fallback={null}><Login /></Suspense>} />

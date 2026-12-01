@@ -74,6 +74,11 @@ function seed() {
       { id: 'em2', name: 'Dave Kim', role: 'Crew', active: true },
       { id: 'em3', name: 'Linda Park', role: 'Crew', active: true },
     ],
+    contacts: [
+      { id: 'c1', organization_id: ORG, name: 'Larry Benson', company: 'Mile High Piano', category: 'Vendor', phone: '303-945-6939', notes: 'Piano pickup. Does not do same day. Text this number.', updated_at: iso(now - 2 * DAY) },
+      { id: 'c2', organization_id: ORG, name: 'Dawn Jones', company: 'Little Sparrow Enterprises', category: 'Partner', phone: '720-555-0142', email: 'dawn@littlesparrow.com', notes: 'Preferred partner. Call her first when a house has clocks or mid-century furniture.', updated_at: iso(now - 21 * DAY) },
+      { id: 'c3', organization_id: ORG, name: 'Patsy Klein', company: 'MorningStar Littleton', category: 'Senior Living', phone: '303-555-0199', notes: 'Move-in coordinator.', updated_at: iso(now - 9 * DAY) },
+    ],
     partners: [
       { id: 'pa1', organization_id: ORG, contact_name: 'Dawn Jones', business_name: 'Little Sparrow Enterprises', specialties: ['Realtor'], is_active: true, created_at: iso(now - 90 * DAY), updated_at: iso(now - 41 * DAY) },
     ],
