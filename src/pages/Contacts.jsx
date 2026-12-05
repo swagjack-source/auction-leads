@@ -9,7 +9,7 @@ import { useIsMobile } from '../hooks/useIsMobile'
 
 const TYPE_META = {
   'Partner':       { color: '#3b82f6', dot: '#3b82f6' },
-  'Senior Living': { color: '#A50050', dot: '#A50050' },
+  'Senior Living': { color: '#C27A58', dot: '#C27A58' },
   'Probate':       { color: '#f59e0b', dot: '#f59e0b' },
   'Donation':      { color: '#22c55e', dot: '#22c55e' },
   'Vendor':        { color: '#8b5cf6', dot: '#8b5cf6' },
@@ -36,7 +36,7 @@ const fieldErrText = {
 
 const EMPTY = { name: '', company: '', type: 'Partner', phone: '', email: '', address: '', notes: '' }
 
-function ContactModal({ contact, onClose, onSave, onSaveAnother }) {
+export function ContactModal({ contact, onClose, onSave, onSaveAnother }) {
   const isNew = !contact.id
   const isMobile = useIsMobile()
   const [form, setForm] = useState({ ...EMPTY, ...contact })
@@ -287,7 +287,7 @@ export default function Contacts() {
               </div>
             </div>
             <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
-              <a href={selected.phone ? `tel:${selected.phone}` : undefined} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 12px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: 'white', fontSize: 14, fontWeight: 600, textDecoration: 'none', opacity: selected.phone ? 1 : 0.4, minHeight: 44 }}>
+              <a href={selected.phone ? `tel:${selected.phone}` : undefined} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 12px', borderRadius: 10, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)', fontSize: 14, fontWeight: 600, textDecoration: 'none', opacity: selected.phone ? 1 : 0.4, minHeight: 44 }}>
                 <Phone size={14} strokeWidth={1.8} /> Call
               </a>
               <a href={selected.email ? `mailto:${selected.email}` : undefined} style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '10px 12px', borderRadius: 10, border: '1px solid var(--line)', background: 'var(--panel)', color: 'var(--ink-2)', fontSize: 14, fontWeight: 600, textDecoration: 'none', opacity: selected.email ? 1 : 0.4, minHeight: 44 }}>
@@ -602,8 +602,8 @@ export default function Contacts() {
                     style={{
                       flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                       gap: 6, padding: '8px 12px', borderRadius: 9,
-                      border: 'none', background: 'var(--accent)',
-                      color: 'white', fontSize: 13, fontWeight: 600,
+                      border: 'none', background: 'var(--primary)',
+                      color: 'var(--on-primary)', fontSize: 13, fontWeight: 600,
                       textDecoration: 'none', cursor: selected.phone ? 'pointer' : 'default',
                       opacity: selected.phone ? 1 : 0.4,
                     }}

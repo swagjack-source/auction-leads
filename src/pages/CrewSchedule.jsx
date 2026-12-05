@@ -349,7 +349,7 @@ function SetDatesExpansion({ project, onSave, onCancel }) {
           onClick={handleSave} disabled={saving}
           style={{
             flex:1, padding:'8px 0', borderRadius:8,
-            background:'var(--accent)', color:'#fff', border:'none',
+            background: 'var(--primary)', color: 'var(--on-primary)', border:'none',
             fontWeight:600, fontSize:13, cursor:'pointer', opacity:saving?0.7:1,
           }}
         >
@@ -592,7 +592,7 @@ function AssignCrewExpansion({
             disabled={saving || selectedArr.length === 0}
             style={{
               flex:1, padding:'9px 0', borderRadius:8,
-              background:'var(--accent)', color:'#fff', border:'none',
+              background: 'var(--primary)', color: 'var(--on-primary)', border:'none',
               fontWeight:600, fontSize:13, cursor:'pointer',
               opacity: (saving || selectedArr.length === 0) ? 0.6 : 1,
             }}
@@ -766,7 +766,7 @@ function ProjectCard({
                 onClick={() => onAssignClick(project.id)}
                 style={{
                   width:'100%', padding:'8px 0', borderRadius:8,
-                  background:'var(--accent)', color:'#fff', border:'none',
+                  background: 'var(--primary)', color: 'var(--on-primary)', border:'none',
                   fontWeight:600, fontSize:13, cursor:'pointer',
                 }}
               >
@@ -1390,7 +1390,7 @@ export default function CrewSchedule() {
           onClick={() => exportConnectTeam(projects, assignments, employees)}
           style={{
             display:'flex', alignItems:'center', gap:8,
-            background:'var(--accent)', color:'#fff', border:'none',
+            background: 'var(--primary)', color: 'var(--on-primary)', border:'none',
             borderRadius:9, padding:'9px 16px', fontWeight:600,
             fontSize:13, cursor:'pointer',
           }}
@@ -1596,7 +1596,7 @@ export default function CrewSchedule() {
               <button
                 onClick={() => navigate('/employees')}
                 style={{
-                  marginTop:12, background:'var(--accent)', color:'#fff',
+                  marginTop:12, background: 'var(--primary)', color: 'var(--on-primary)',
                   border:'none', borderRadius:8, padding:'7px 16px',
                   fontWeight:600, fontSize:12, cursor:'pointer',
                 }}

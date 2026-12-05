@@ -121,7 +121,7 @@ function downloadICSMeeting(meeting, memberName, contactName) {
 // ── Team management modal ─────────────────────────────────────
 
 const PRESET_COLORS = [
-  '#A50050', '#CD545B', '#ec4899', '#ef4444',
+  '#C27A58', '#C27A58', '#ec4899', '#ef4444',
   '#f59e0b', '#22c55e', '#71C5E8', '#3b82f6',
   '#f97316', '#84cc16', '#14b8a6', '#a855f7',
 ]
@@ -334,7 +334,7 @@ function AddMeetingModal({ contacts, members, onClose, onAdded, existing }) {
         <div style={{ padding: '12px 20px', borderTop: '1px solid var(--line)', display: 'flex', justifyContent: 'flex-end', gap: 10, flexShrink: 0 }}>
           <button onClick={onClose} style={{ background: 'none', border: '1px solid var(--line)', borderRadius: 8, padding: '8px 16px', color: 'var(--ink-2)', fontSize: 13, cursor: 'pointer' }}>Cancel</button>
           <button onClick={handleSave} disabled={saving || !form.title.trim() || !form.date}
-            style={{ background: (form.title.trim() && form.date) ? 'linear-gradient(135deg, #A50050, #CD545B)' : 'var(--line)', border: 'none', borderRadius: 8, padding: '8px 18px', color: (form.title.trim() && form.date) ? '#fff' : 'var(--ink-3)', fontSize: 13, fontWeight: 600, cursor: (form.title.trim() && form.date) ? 'pointer' : 'not-allowed', opacity: saving ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: 6 }}>
+            style={{ background: (form.title.trim() && form.date) ? 'var(--primary)' : 'var(--line)', border: 'none', borderRadius: 8, padding: '8px 18px', color: (form.title.trim() && form.date) ? '#fff' : 'var(--ink-3)', fontSize: 13, fontWeight: 600, cursor: (form.title.trim() && form.date) ? 'pointer' : 'not-allowed', opacity: saving ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: 6 }}>
             {existing ? <Pencil size={14} /> : <CalendarPlus size={14} />}
             {saving ? 'Saving…' : existing ? 'Save Changes' : 'Add Meeting'}
           </button>
@@ -671,7 +671,7 @@ export default function CalendarView() {
               <div style={{ marginBottom: 32 }}>
                 {upcomingGroups.map(([date, items]) => (
                   <div key={date} style={{ marginBottom: 24 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: date === todayStr ? '#A50050' : 'var(--ink-2)', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: 10 }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: date === todayStr ? '#C27A58' : 'var(--ink-2)', textTransform: 'uppercase', letterSpacing: '0.6px', marginBottom: 10 }}>
                       {dateLabel(date)}
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

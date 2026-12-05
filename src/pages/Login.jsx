@@ -388,7 +388,7 @@ export default function Login() {
               className="login-submit"
               style={{
                 marginTop: 8, padding: '11px 16px',
-                background: 'var(--accent)', color: 'white',
+                background: 'var(--primary)', color: 'var(--on-primary)',
                 border: 'none', borderRadius: 10,
                 fontSize: 14, fontWeight: 600, letterSpacing: '-0.005em',
                 cursor: loading ? 'default' : 'pointer',

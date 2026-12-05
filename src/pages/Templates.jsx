@@ -11,7 +11,7 @@ const CAT_META = {
   'Follow-up':  { color: '#3E5C86', emoji: '📬' },
   'Intro':      { color: '#2F7A55', emoji: '👋' },
   'Estimate':   { color: '#C28A2A', emoji: '💰' },
-  'Thank You':  { color: '#A50050', emoji: '🙏' },
+  'Thank You':  { color: '#C27A58', emoji: '🙏' },
   'Scheduling': { color: '#7A5CA5', emoji: '📅' },
   'Other':      { color: '#6B7280', emoji: '📄' },
 }
@@ -115,7 +115,7 @@ function EditModal({ template, onClose, onSave }) {
           <button onClick={onClose} style={{ padding: '8px 16px', borderRadius: 9, border: '1px solid var(--line)', background: 'var(--panel)', color: 'var(--ink-2)', fontSize: 13, fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit' }}>
             Cancel
           </button>
-          <button onClick={handleSave} disabled={saving} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 9, border: 'none', background: 'var(--accent)', color: 'white', fontSize: 13, fontWeight: 600, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1, fontFamily: 'inherit' }}>
+          <button onClick={handleSave} disabled={saving} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 16px', borderRadius: 9, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)', fontSize: 13, fontWeight: 600, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.7 : 1, fontFamily: 'inherit' }}>
             <Save size={13} strokeWidth={1.8} /> {saving ? 'Saving…' : 'Save'}
           </button>
         </div>

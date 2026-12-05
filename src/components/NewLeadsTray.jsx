@@ -133,7 +133,7 @@ export default function NewLeadsTray({ onAccept }) {
                 <div style={{ fontSize: 11, color: 'var(--ink-3)', marginTop: 4, fontStyle: 'italic', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"{lead.note}"</div>
                 {isHover && (
                   <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
-                    <button onClick={() => accept(lead)} style={{ flex: 1, padding: '5px 9px', borderRadius: 7, background: 'var(--accent)', color: 'white', border: 'none', cursor: 'pointer', fontSize: 11.5, fontWeight: 600 }}>
+                    <button onClick={() => accept(lead)} style={{ flex: 1, padding: '5px 9px', borderRadius: 7, background: 'var(--primary)', color: 'var(--on-primary)', border: 'none', cursor: 'pointer', fontSize: 11.5, fontWeight: 600 }}>
                       Accept → Pipeline
                     </button>
                     <button onClick={() => dismiss(lead)} style={{ padding: '5px 9px', borderRadius: 7, background: 'var(--panel)', color: 'var(--ink-2)', border: '1px solid var(--line)', cursor: 'pointer', fontSize: 11.5, fontWeight: 600 }}>

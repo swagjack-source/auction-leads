@@ -487,7 +487,7 @@ const CT_DATA = {
 
 const btnPrimary = {
   padding: '7px 13px', borderRadius: 10,
-  background: 'var(--accent)', color: 'white',
+  background: 'var(--primary)', color: 'var(--on-primary)',
   border: 'none', fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
   display: 'inline-flex', alignItems: 'center', gap: 6,
 }

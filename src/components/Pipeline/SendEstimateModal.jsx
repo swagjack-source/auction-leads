@@ -163,7 +163,7 @@ export default function SendEstimateModal({ lead, scoreDetails, onClose, onSent 
           <button onClick={onClose} style={{ padding: '9px 18px', borderRadius: 9, border: '1px solid var(--line)', background: 'var(--panel)', color: 'var(--ink-2)', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>
             Cancel
           </button>
-          <button onClick={handleSend} disabled={sending} style={{ padding: '9px 20px', borderRadius: 9, border: 'none', background: '#A50050', color: 'white', fontSize: 13, fontWeight: 600, cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: 6 }}>
+          <button onClick={handleSend} disabled={sending} style={{ padding: '9px 20px', borderRadius: 9, border: 'none', background: '#C27A58', color: 'white', fontSize: 13, fontWeight: 600, cursor: sending ? 'not-allowed' : 'pointer', opacity: sending ? 0.7 : 1, display: 'flex', alignItems: 'center', gap: 6 }}>
             <Send size={13} /> {sending ? 'Sending…' : 'Send Estimate'}
           </button>
         </div>

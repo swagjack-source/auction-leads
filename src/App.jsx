@@ -1,6 +1,6 @@
 import { useState, lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation, useNavigate, NavLink } from 'react-router-dom'
-import { Menu, Bell, Moon, Sun, HelpCircle, Monitor, Home as HomeIcon, Columns3, BookUser, MoreHorizontal } from 'lucide-react'
+import { Menu, Monitor, Home as HomeIcon, Columns3, ListChecks, MoreHorizontal } from 'lucide-react'
 import Tour from './components/Tour'
 import { useTheme } from './lib/ThemeContext'
 import ErrorBoundary from './components/ErrorBoundary'
@@ -10,6 +10,10 @@ import Sidebar from './components/Layout/Sidebar'
 
 // Route-based code splitting — each page loads only when first visited.
 const Home         = lazy(() => import('./pages/Home'))
+const Today        = lazy(() => import('./pages/Today'))
+const Tasks        = lazy(() => import('./pages/Tasks'))
+const DesignApp    = lazy(() => import('./design/DesignApp'))
+const AuthApp      = lazy(() => import('./design/AuthApp'))
 const Pipeline     = lazy(() => import('./pages/Pipeline'))
 const DealScorer   = lazy(() => import('./pages/DealScorer'))
 const CalendarPage = lazy(() => import('./pages/CalendarPage'))
@@ -31,151 +35,112 @@ const Login        = lazy(() => import('./pages/Login'))
 const Join         = lazy(() => import('./pages/Join'))
 import { TeamProvider } from './lib/TeamContext'
 import { ThemeProvider } from './lib/ThemeContext'
-import { AuthProvider } from './lib/AuthContext'
+import { AuthProvider, useAuth } from './lib/AuthContext'
 import { useIsMobile } from './hooks/useIsMobile'
 import './index.css'
 
 const PAGE_TITLES = {
-  '/':           'Home',
-  '/pipeline':   'Pipeline',
-  '/projects':   'Projects',
-  '/scorer':     'Deal Scorer',
-  '/calendar':   'Calendar',
-  '/bdr':        'BDR',
-  '/contacts':   'Contacts',
-  '/training':   'Training',
-  '/library':    'Library',
-  '/activity':   'Activity',
-  '/templates':  'Templates',
-  '/expenses':   'Expenses',
-  '/inventory':  'Inventory',
-  '/ctbids':     'CTBids Analytics',
-  '/saved':      'Saved Views',
-  '/schedule':   'Crew Schedule',
-  '/team':       'Team & Access',
-  '/partners':   'Partners',
+  '/':           ['Today'],
+  '/tasks':      ['Tasks'],
+  '/overview':   ['Overview'],
+  '/pipeline':   ['Pipeline', 'Leads'],
+  '/projects':   ['Projects'],
+  '/calendar':   ['Calendar'],
+  '/bdr':        ['Outreach', 'Reach out'],
+  '/contacts':   ['Contacts'],
+  '/training':   ['Training'],
+  '/library':    ['Library'],
+  '/activity':   ['Activity'],
+  '/templates':  ['Templates', 'Message templates'],
+  '/expenses':   ['Expenses', 'Spending'],
+  '/inventory':  ['Supplies'],
+  '/ctbids':     ['CTBids', 'Auctions'],
+  '/saved':      ['Saved views'],
+  '/schedule':   ['Schedule'],
+  '/team':       ['Team & access'],
+  '/partners':   ['Network', 'Partners'],
 }
 
-function Topbar({ onMenuClick, isMobile, onStartTour }) {
+const HELP = {
+  '/':         ['This is your day at a glance.', 'Your next steps are sorted with the most urgent first. Press the button on a row to do it.', 'The bars at the top show how busy each day this week is.'],
+  '/tasks':    ['Every task across Homebase, in one list.', 'Tick the circle when something is done. You can undo it right after.', 'Type in the box to add your own task.'],
+  '/pipeline': ['Each column is a step a lead goes through.', 'Drag a card to the next column when the lead moves forward.', 'Click a card to see everything about that lead.'],
+  '/projects': ['Every job you have booked or finished.', 'Click a job to see its crew, dates and notes.'],
+  '/ctbids':   ['Your auctions on CTBids, live and past.', 'Live shows what is selling right now.'],
+}
+
+function Topbar({ onMenuClick, isMobile }) {
   const location = useLocation()
-  const navigate = useNavigate()
-  const { theme, toggle } = useTheme()
-  const title = PAGE_TITLES[location.pathname] || 'Workspace'
-  const isPipeline = location.pathname === '/pipeline'
-  const isProjects = location.pathname.startsWith('/projects')
+  const { theme, toggle, easy } = useTheme()
+  const [helpOpen, setHelpOpen] = useState(false)
+  const path = '/' + (location.pathname.split('/')[1] || '')
+  const [std, simple] = PAGE_TITLES[path] || ['Homebase']
+  const title = easy && simple ? simple : std
+  const help = HELP[path] || ['Use the menu on the left to move between pages.', 'Turn Easy viewing off at the bottom left to see the full menu names.']
+
+  const primary = {
+    '/pipeline': ['New lead', () => document.getElementById('global-new-lead-trigger')?.click()],
+    '/projects': ['New project', () => document.getElementById('projects-new-btn')?.click()],
+    '/tasks':    ['New task', () => window.dispatchEvent(new Event('hb:new-task'))],
+  }[path]
 
   return (
     <header style={{
-      height: 48,
-      flexShrink: 0,
-      display: 'flex',
-      alignItems: 'center',
-      gap: 10,
-      padding: '0 20px',
-      borderBottom: '1px solid var(--line)',
-      background: 'var(--topbar-bg)',
-      backdropFilter: 'saturate(180%) blur(8px)',
-      position: 'sticky',
-      top: 0,
-      zIndex: 10,
+      position: 'sticky', top: 0, zIndex: 10, height: 56, flexShrink: 0, boxSizing: 'border-box',
+      padding: isMobile ? '0 16px' : '0 48px', display: 'flex', alignItems: 'center', gap: 8,
+      background: 'var(--bg)', borderBottom: '1px solid var(--border)',
     }}>
       {isMobile && (
-        <button
-          onClick={onMenuClick}
-          style={{ background: 'none', border: 'none', color: 'var(--ink-2)', cursor: 'pointer', padding: '6px 8px', display: 'flex', alignItems: 'center', borderRadius: 8 }}
-        >
-          <Menu size={20} />
-        </button>
+        <button onClick={onMenuClick} aria-label="Open menu" style={iconBtn}><Menu size={20} /></button>
       )}
-
-      {/* Breadcrumb */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
-        <span style={{ color: 'var(--ink-3)' }}>Workspace</span>
-        <span style={{ color: 'var(--ink-4)', fontSize: 15, lineHeight: 1 }}>/</span>
-        <span style={{ color: 'var(--ink-1)', fontWeight: 600 }}>{title}</span>
-      </div>
-
+      <h1 style={{ margin: 0, fontSize: 22, lineHeight: '28px', fontWeight: 600, letterSpacing: '-0.01em' }}>{title}</h1>
       <div style={{ flex: 1 }} />
-
-      {/* Icons */}
-      <button
-        style={iconBtn}
-        onClick={toggle}
-        title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-      >
-        {theme === 'dark'
-          ? <Sun size={16} strokeWidth={1.7} />
-          : <Moon size={16} strokeWidth={1.7} />}
-      </button>
-      <button style={iconBtn} title="Notifications">
-        <Bell size={16} strokeWidth={1.7} />
-        <span style={{
-          position: 'absolute', top: 7, right: 7,
-          width: 6, height: 6, borderRadius: '50%',
-          background: '#C84A4A', border: '1.5px solid var(--bg)',
-        }} />
-      </button>
-      <button onClick={onStartTour} style={iconBtn} title="Take a tour">
-        <HelpCircle size={16} strokeWidth={1.7} />
-      </button>
-
-      <div style={{ width: 1, height: 22, background: 'var(--line)' }} />
-
-      {isPipeline && (
-        <button
-          onClick={() => {/* handled inside Pipeline */}}
-          id="global-new-lead"
-          style={{
-            display: 'flex', alignItems: 'center', gap: 6,
-            padding: '7px 13px 7px 10px', borderRadius: 10,
-            background: 'var(--accent)', color: 'white',
-            border: 'none', cursor: 'pointer',
-            fontWeight: 600, fontSize: 12.5, letterSpacing: '-0.005em',
-            boxShadow: '0 1px 0 rgba(255,255,255,0.15) inset, 0 1px 2px rgba(43,68,104,0.3)',
-          }}
-          onMouseOver={e => e.currentTarget.style.background = '#34507A'}
-          onMouseOut={e => e.currentTarget.style.background = 'var(--accent)'}
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-            <path d="M7 2v10M2 7h10" />
-          </svg>
-          New Lead
+      {easy && (
+        <button onClick={() => setHelpOpen(o => !o)} aria-label="Help for this page" aria-expanded={helpOpen}
+          style={{ height: 32, padding: '0 12px', marginRight: 4, borderRadius: 9999, border: 'none', background: 'var(--s3)', color: 'var(--text-1)',
+            fontSize: 14, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+          <span style={{ width: 18, height: 18, borderRadius: 9999, border: '1.5px solid currentColor', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, lineHeight: 1 }}>?</span>Help
         </button>
       )}
-      {isProjects && (
-        <button
-          id="global-new-project"
-          style={{
-            display: 'flex', alignItems: 'center', gap: 6,
-            padding: '7px 13px 7px 10px', borderRadius: 10,
-            background: 'var(--accent)', color: 'white',
-            border: 'none', cursor: 'pointer',
-            fontWeight: 600, fontSize: 12.5, letterSpacing: '-0.005em',
-            boxShadow: '0 1px 0 rgba(255,255,255,0.15) inset, 0 1px 2px rgba(43,68,104,0.3)',
-          }}
-          onMouseOver={e => e.currentTarget.style.background = '#34507A'}
-          onMouseOut={e => e.currentTarget.style.background = 'var(--accent)'}
-          onClick={() => document.getElementById('projects-new-btn')?.click()}
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-            <path d="M7 2v10M2 7h10" />
-          </svg>
-          New Project
+      <button onClick={toggle} aria-label="Toggle light or dark" title={theme === 'dark' ? 'Switch to light' : 'Switch to dark'} style={iconBtn}>
+        {theme === 'dark'
+          ? <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" /></svg>
+          : <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>}
+      </button>
+      <button aria-label="Notifications" style={iconBtn}>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0" /></svg>
+      </button>
+      {primary && (
+        <button onClick={primary[1]} id={path === '/pipeline' ? 'global-new-lead' : undefined}
+          style={{ height: 32, padding: '0 16px', marginLeft: 8, borderRadius: 9999, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)',
+            fontWeight: 600, fontSize: 14, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+          {primary[0]}
         </button>
+      )}
+      {helpOpen && easy && (
+        <div role="dialog" aria-label="Help" style={{ position: 'absolute', top: 64, right: 48, zIndex: 20, width: 360, padding: 24, boxSizing: 'border-box', borderRadius: 22,
+          background: 'var(--s1)', border: '1px solid var(--border)', boxShadow: 'var(--shadow-lg)', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ flex: 1, fontSize: 22, lineHeight: '28px', fontWeight: 600, letterSpacing: '-0.01em' }}>{title}</span>
+            <button onClick={() => setHelpOpen(false)} aria-label="Close help" style={iconBtn}>✕</button>
+          </div>
+          {help.map((t, i) => <span key={i} style={{ fontSize: 16, lineHeight: '24px', color: 'var(--text-2)' }}>{t}</span>)}
+        </div>
       )}
     </header>
   )
 }
 
 const iconBtn = {
-  width: 32, height: 32, borderRadius: 10, border: 'none',
+  width: 32, height: 32, borderRadius: 9999, border: 'none',
   background: 'transparent', cursor: 'pointer',
   display: 'grid', placeItems: 'center',
-  color: 'var(--ink-2)', position: 'relative',
+  color: 'var(--text-2)', position: 'relative',
 }
 
 // Routes that are fully optimised for mobile — no banner on these.
-const MOBILE_ROUTES = ['/', '/pipeline', '/contacts']
+const MOBILE_ROUTES = ['/', '/tasks', '/pipeline', '/contacts']
 
 function DesktopOnlyBanner() {
   const { pathname } = useLocation()
@@ -197,9 +162,9 @@ function DesktopOnlyBanner() {
 
 // ── Bottom tab bar (mobile only) ──────────────────────────────────────────────
 const BOTTOM_TABS = [
-  { to: '/',         icon: HomeIcon,  label: 'Home'     },
+  { to: '/',         icon: HomeIcon,  label: 'Today'    },
+  { to: '/tasks',    icon: ListChecks, label: 'Tasks'   },
   { to: '/pipeline', icon: Columns3,  label: 'Pipeline' },
-  { to: '/contacts', icon: BookUser,  label: 'Contacts' },
 ]
 
 function BottomNav({ onMoreClick }) {
@@ -275,7 +240,7 @@ function AppLayout() {
       )}
 
       <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-        {!isMobile && <Topbar onMenuClick={() => setSidebarOpen(true)} isMobile={isMobile} onStartTour={() => setTourActive(true)} />}
+        <Topbar onMenuClick={() => setSidebarOpen(true)} isMobile={isMobile} />
         {isMobile && <DesktopOnlyBanner />}
         <main style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', paddingBottom: isMobile ? 58 : 0 }}>
           <Suspense fallback={
@@ -293,19 +258,53 @@ function AppLayout() {
   )
 }
 
+// The redesigned app (generated from the Homebase design file).
+function DesignHost() {
+  const { user, organizationId } = useAuth()
+  return (
+    <Suspense fallback={null}>
+      <DesignApp user={user} organizationId={organizationId} />
+    </Suspense>
+  )
+}
+
 export default function App() {
+  const classic = typeof location !== 'undefined' && location.pathname.startsWith('/classic')
+  if (!classic) {
+    return (
+      <ErrorBoundary>
+        <ThemeProvider>
+          <AuthProvider>
+            <TeamProvider>
+              <BrowserRouter>
+                <Routes>
+                  <Route path="/login" element={<Suspense fallback={null}><AuthApp mode="signin" /></Suspense>} />
+                  <Route path="/join"  element={<Suspense fallback={null}><AuthApp mode="invite" /></Suspense>} />
+                  <Route path="/reset" element={<Suspense fallback={null}><AuthApp mode="reset" /></Suspense>} />
+                  <Route path="*"      element={<PrivateRoute><DesignHost /></PrivateRoute>} />
+                </Routes>
+              </BrowserRouter>
+            </TeamProvider>
+          </AuthProvider>
+        </ThemeProvider>
+      </ErrorBoundary>
+    )
+  }
+  // Previous app, kept at /classic/* while features move into the new design.
   return (
     <ErrorBoundary>
       <ThemeProvider>
         <AuthProvider>
           <TeamProvider>
-            <BrowserRouter>
+            <BrowserRouter basename="/classic">
               <ErrorBoundary>
                 <Routes>
                   <Route path="/login" element={<Suspense fallback={null}><Login /></Suspense>} />
                   <Route path="/join"  element={<Suspense fallback={null}><Join /></Suspense>} />
                   <Route element={<AppLayout />}>
-                    <Route path="/"          element={<PrivateRoute><Home /></PrivateRoute>} />
+                    <Route path="/"          element={<PrivateRoute><Today /></PrivateRoute>} />
+                    <Route path="/tasks"     element={<PrivateRoute><Tasks /></PrivateRoute>} />
+                    <Route path="/overview"  element={<PrivateRoute><Home /></PrivateRoute>} />
                     <Route path="/pipeline"  element={<PrivateRoute><Pipeline /></PrivateRoute>} />
                     {/* Legacy /scorer route — Deal Scorer now opens from Projects */}
                     <Route path="/scorer"    element={<Navigate to="/projects?openScorer=true" replace />} />

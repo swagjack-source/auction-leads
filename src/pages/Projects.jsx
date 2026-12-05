@@ -429,14 +429,14 @@ function PortfolioView({ rows, onOpen, onBuildDeck }) {
   return (
     <div>
       <div style={{ background: 'color-mix(in oklab, var(--accent-soft) 50%, var(--panel))', border: '1px solid color-mix(in oklab, var(--accent) 22%, var(--line))', borderRadius: 14, padding: '14px 18px', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 14 }}>
-        <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--accent)', color: 'white', display: 'grid', placeItems: 'center' }}>
+        <div style={{ width: 36, height: 36, borderRadius: 10, background: 'var(--primary)', color: 'var(--on-primary)', display: 'grid', placeItems: 'center' }}>
           <Star />
         </div>
         <div style={{ flex: 1 }}>
           <div style={{ fontSize: 13.5, fontWeight: 600, letterSpacing: '-0.01em' }}>Portfolio view</div>
           <div style={{ fontSize: 12, color: 'var(--ink-3)' }}>Share-ready gallery of your best-performing projects.</div>
         </div>
-        <button onClick={onBuildDeck} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 13px 7px 10px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: 'white', fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
+        <button onClick={onBuildDeck} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 13px 7px 10px', borderRadius: 10, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)', fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
           <Star /> Build deck
         </button>
       </div>
@@ -1215,7 +1215,7 @@ export default function Projects() {
             <Upload size={13} strokeWidth={1.8} /> Import CSV / XLSX
           </button>
           <input ref={fileRef} type="file" accept=".csv,.xlsx,.xls" style={{ display: 'none' }} onChange={handleImport} />
-          <button id="projects-new-btn" onClick={() => setShowScorer(true)} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 13px 7px 10px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: 'white', fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
+          <button id="projects-new-btn" onClick={() => setShowScorer(true)} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 13px 7px 10px', borderRadius: 10, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)', fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
             <Plus size={13} strokeWidth={2.5} /> New Project
           </button>
         </div>

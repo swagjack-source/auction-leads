@@ -69,7 +69,7 @@ function StageActions({ status, estimate, onScheduleConsult, onOpenScorer, onSen
     actions.push({
       label: estimate ? 'Re-send Estimate' : 'Send Estimate',
       icon: Send,
-      color: '#A50050',
+      color: '#C27A58',
       onClick: onSendEstimate,
       desc: 'Save estimate from Deal Scorer numbers',
     })
@@ -674,8 +674,8 @@ export default function LeadModal({ lead, isNew, onClose, onSave }) {
                       onClick={() => handleChange('status', nextStage)}
                       style={{
                         width: '100%',
-                        background: 'rgba(165,0,80,0.12)',
-                        border: '1px solid rgba(165,0,80,0.3)',
+                        background: 'rgba(194,122,88,0.12)',
+                        border: '1px solid rgba(194,122,88,0.3)',
                         borderRadius: 8,
                         padding: '8px 12px',
                         color: '#f4adc5',
@@ -755,11 +755,11 @@ export default function LeadModal({ lead, isNew, onClose, onSave }) {
             onClick={handleSave}
             disabled={saving}
             style={{
-              background: 'linear-gradient(135deg, #A50050, #CD545B)',
+              background: 'var(--primary)',
               border: 'none',
-              borderRadius: 8,
+              borderRadius: 9999,
               padding: '8px 20px',
-              color: '#fff',
+              color: 'var(--on-primary)',
               fontSize: 13,
               fontWeight: 600,
               cursor: 'pointer',

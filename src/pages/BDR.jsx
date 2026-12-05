@@ -178,7 +178,7 @@ function ContactModal({ contact, onClose, onSave }) {
         {/* Footer */}
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', padding: '12px 20px', borderTop: '1px solid var(--line)', background: 'var(--bg-2)' }}>
           <button onClick={onClose} style={{ padding: '8px 16px', borderRadius: 9, border: '1px solid var(--line)', background: 'var(--panel)', color: 'var(--ink-2)', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-          <button onClick={() => valid && onSave(form)} style={{ padding: '8px 16px', borderRadius: 9, border: 'none', background: 'var(--accent)', color: 'white', fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: valid ? 1 : 0.5 }}>
+          <button onClick={() => valid && onSave(form)} style={{ padding: '8px 16px', borderRadius: 9, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)', fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: valid ? 1 : 0.5 }}>
             {isEdit ? 'Save Changes' : 'Add Contact'}
           </button>
         </div>
@@ -334,7 +334,7 @@ function ContactDrawer({ contact, onClose, onUpdate, onDelete }) {
             <>
               <button onClick={() => setConfirmDelete(true)} style={{ padding: '8px 14px', borderRadius: 9, border: '1px solid var(--line)', background: 'var(--panel)', color: '#ef4444', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}>Delete</button>
               <div style={{ flex: 1 }} />
-              <button onClick={save} disabled={saving} style={{ padding: '8px 18px', borderRadius: 9, border: 'none', background: 'var(--accent)', color: 'white', fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: saving ? 0.7 : 1 }}>
+              <button onClick={save} disabled={saving} style={{ padding: '8px 18px', borderRadius: 9, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)', fontSize: 13, fontWeight: 600, cursor: 'pointer', opacity: saving ? 0.7 : 1 }}>
                 {saving ? 'Saving…' : 'Save'}
               </button>
             </>
@@ -580,7 +580,7 @@ export default function BDR() {
               <Upload size={13} strokeWidth={1.8} /> Import XLSX
             </button>
             <input ref={fileRef} type="file" accept=".xlsx,.xls,.csv" style={{ display: 'none' }} onChange={handleImport} />
-            <button onClick={() => setShowAdd(true)} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 13px 7px 10px', borderRadius: 10, border: 'none', background: 'var(--accent)', color: 'white', fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
+            <button onClick={() => setShowAdd(true)} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 13px 7px 10px', borderRadius: 10, border: 'none', background: 'var(--primary)', color: 'var(--on-primary)', fontSize: 12.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>
               <Plus size={14} strokeWidth={2.2} /> Add Contact
             </button>
           </div>

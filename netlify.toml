@@ -34,6 +34,11 @@
   to = "/.netlify/functions/ctbids-snapshot"
   status = 200
 
+[[redirects]]
+  from = "/api/admin-franchises"
+  to = "/.netlify/functions/admin-franchises"
+  status = 200
+
 # SPA fallback — must come last
 [[redirects]]
   from = "/*"

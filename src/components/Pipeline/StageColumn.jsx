@@ -24,7 +24,7 @@ export const STAGE_META = {
   'In Talks':          { tint: '#3E5C86', soft: 'var(--stage-talks-soft)'     },
   'Consult Scheduled': { tint: '#4A6FA5', soft: 'var(--stage-sched-soft)'     },
   'Consult Completed': { tint: '#7A5CA5', soft: 'var(--stage-done-soft)'      },
-  'Estimate Sent':     { tint: '#A50050', soft: 'var(--stage-new-soft)'       },
+  'Estimate Sent':     { tint: '#C27A58', soft: 'var(--stage-new-soft)'       },
   'Project Accepted':  { tint: '#6A8A4A', soft: 'var(--stage-accepted-soft)'  },
   'Project Scheduled': { tint: '#C28A2A', soft: 'var(--stage-project-soft)'   },
   'Won':               { tint: '#2F7A55', soft: 'var(--stage-won-soft)'       },

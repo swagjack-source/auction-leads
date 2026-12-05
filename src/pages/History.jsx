@@ -211,7 +211,7 @@ function AddModal({ onClose, onSaved }) {
           <button
             onClick={handleSave}
             disabled={saving || !form.square_footage}
-            style={{ background: form.square_footage ? 'linear-gradient(135deg, #A50050, #CD545B)' : 'var(--line)', border: 'none', borderRadius: 8, padding: '8px 20px', color: form.square_footage ? '#fff' : 'var(--ink-3)', fontSize: 13, fontWeight: 600, cursor: form.square_footage ? 'pointer' : 'not-allowed', opacity: saving ? 0.7 : 1 }}
+            style={{ background: form.square_footage ? 'var(--primary)' : 'var(--line)', border: 'none', borderRadius: 8, padding: '8px 20px', color: form.square_footage ? '#fff' : 'var(--ink-3)', fontSize: 13, fontWeight: 600, cursor: form.square_footage ? 'pointer' : 'not-allowed', opacity: saving ? 0.7 : 1 }}
           >
             {saving ? 'Saving…' : 'Save Project'}
           </button>
@@ -341,7 +341,7 @@ export default function History() {
             <input ref={fileInputRef} type="file" accept=".csv" style={{ display: 'none' }} onChange={handleFileImport} />
             <button
               onClick={() => setShowAddModal(true)}
-              style={{ background: 'linear-gradient(135deg, #A50050, #CD545B)', border: 'none', borderRadius: 8, padding: '8px 16px', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}
+              style={{ background: 'var(--primary)', border: 'none', borderRadius: 8, padding: '8px 16px', color: 'var(--on-primary)', fontSize: 13, fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}
             >
               <Plus size={14} />
               Add Project
@@ -354,7 +354,7 @@ export default function History() {
           <div style={{ display: 'flex', gap: 12 }}>
             {[
               { label: 'Total Projects',   value: projects.length, color: 'var(--ink-1)' },
-              { label: 'Avg Labor Hours',  value: avgHours  != null ? `${avgHours} hrs` : '—', color: '#A50050' },
+              { label: 'Avg Labor Hours',  value: avgHours  != null ? `${avgHours} hrs` : '—', color: '#C27A58' },
               { label: 'Avg Actual Bid',   value: avgBid    != null ? `$${avgBid.toLocaleString()}` : '—', color: '#f59e0b' },
               { label: 'Avg Profit',       value: avgProfit != null ? `$${avgProfit.toLocaleString()}` : '—', color: avgProfit > 0 ? '#22c55e' : '#ef4444' },
             ].map(({ label, value, color }) => (

@@ -228,7 +228,7 @@ export default function PipelineMapView({ leads, onOpen }) {
                 <div style={{ ...mapStatValue, fontSize: 12 }}>{selected.lead_source || '—'}</div>
               </div>
             </div>
-            <button onClick={() => onOpen && onOpen(selected)} style={{ width: '100%', padding: '8px 12px', background: 'var(--accent)', color: 'white', border: 'none', borderRadius: 8, fontWeight: 600, fontSize: 12.5, cursor: 'pointer', fontFamily: 'inherit' }}>
+            <button onClick={() => onOpen && onOpen(selected)} style={{ width: '100%', padding: '8px 12px', background: 'var(--primary)', color: 'var(--on-primary)', border: 'none', borderRadius: 8, fontWeight: 600, fontSize: 12.5, cursor: 'pointer', fontFamily: 'inherit' }}>
               Open full details
             </button>
           </div>

@@ -97,8 +97,8 @@ function QualitySlider({ value, onChange }) {
       </div>
 
       <div style={{ position: 'relative', height: 26 }}>
-        <div style={{ position: 'absolute', top: 10, left: 0, right: 0, height: 6, borderRadius: 999, background: 'linear-gradient(90deg, color-mix(in oklab, var(--lose) 18%, var(--line-2)) 0%, color-mix(in oklab, var(--warn) 18%, var(--line-2)) 45%, color-mix(in oklab, var(--accent) 18%, var(--line-2)) 70%, color-mix(in oklab, var(--win) 22%, var(--line-2)) 100%)' }} />
-        <div style={{ position: 'absolute', top: 10, left: 0, width: `${pct}%`, height: 6, borderRadius: 999, background: `linear-gradient(90deg, color-mix(in oklab, var(--lose) 70%, ${tier.color}) 0%, ${tier.color} 100%)`, transition: 'width 160ms ease' }} />
+        <div style={{ position: 'absolute', top: 10, left: 0, right: 0, height: 6, borderRadius: 999, background: 'var(--s3)' }} />
+        <div style={{ position: 'absolute', top: 10, left: 0, width: `${pct}%`, height: 6, borderRadius: 999, background: tier.color, transition: 'width 160ms ease' }} />
         <div style={{ position: 'absolute', top: 10, left: 0, right: 0, height: 6, display: 'flex', justifyContent: 'space-between', pointerEvents: 'none' }}>
           {Array.from({ length: 10 }).map((_, i) => (
             <div key={i} style={{ width: 2, height: 6, background: i + 1 <= value ? 'rgba(255,255,255,0.5)' : 'var(--ink-4)', opacity: i === 0 || i === 9 ? 0 : 0.35 }} />
@@ -392,7 +392,7 @@ export default function DealScorerModal({ onClose, onSaved }) {
             {result && (
               <button onClick={handleAddToPipeline} disabled={saving} style={{
                 marginTop: 8, padding: '11px', borderRadius: 12, border: 'none',
-                background: 'var(--accent)', color: 'white',
+                background: 'var(--primary)', color: 'var(--on-primary)',
                 fontWeight: 600, fontSize: 13, cursor: 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                 opacity: saving ? 0.7 : 1,
@@ -488,7 +488,7 @@ export default function DealScorerModal({ onClose, onSaved }) {
                 <div style={{
                   position: 'relative', overflow: 'hidden',
                   marginTop: 18, padding: '22px 24px',
-                  background: 'linear-gradient(135deg, color-mix(in oklab, var(--accent-soft) 80%, var(--panel)) 0%, color-mix(in oklab, var(--accent-soft) 50%, var(--panel)) 100%)',
+                  background: 'var(--s2)',
                   borderRadius: 16, border: '1px solid color-mix(in oklab, var(--accent) 12%, var(--line))',
                   display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between',
                   boxShadow: 'var(--shadow-1)',
@@ -544,7 +544,7 @@ export default function DealScorerModal({ onClose, onSaved }) {
                 <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
                   <button onClick={handleAddToPipeline} disabled={saving} style={{
                     flex: 1, padding: '11px', borderRadius: 12, border: 'none',
-                    background: 'var(--accent)', color: 'white',
+                    background: 'var(--primary)', color: 'var(--on-primary)',
                     fontWeight: 600, fontSize: 13, cursor: 'pointer',
                     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
                     opacity: saving ? 0.7 : 1,

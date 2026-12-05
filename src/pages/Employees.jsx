@@ -6,7 +6,7 @@ import { useAuth } from '../lib/AuthContext'
 import { useSupabaseQuery } from '../lib/useSupabaseQuery'
 
 const ROLE_COLORS = {
-  'Owner':       '#A50050',
+  'Owner':       '#C27A58',
   'Manager':     '#3E5C86',
   'Lead Crew':   '#2F7A55',
   'Crew Member': '#6B7280',

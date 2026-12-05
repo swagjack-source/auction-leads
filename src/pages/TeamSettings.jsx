@@ -23,7 +23,7 @@ const labelStyle = {
 }
 const btnPrimary = {
   padding: '8px 16px', borderRadius: 9, border: 'none',
-  background: 'var(--accent)', color: 'white',
+  background: 'var(--primary)', color: 'var(--on-primary)',
   fontSize: 13, fontWeight: 600, cursor: 'pointer',
 }
 const btnSecondary = {
@@ -42,7 +42,7 @@ const INVITE_ROLES = [
 ]
 
 const ROLE_COLORS = {
-  owner:    '#A50050',
+  owner:    '#C27A58',
   co_owner: '#7c3aed',
   admin:    '#3E5C86',
   bdr:      '#C28A2A',
@@ -543,7 +543,7 @@ function EmployeeModal({ employee, currentTeamIds, projectTypes, onClose, onSave
                         setNewBlock({ start_date:'', end_date:'', reason:'' })
                       }}
                       style={{ padding:'7px 10px', borderRadius:8, border:'none',
-                        background:'var(--accent)', color:'white', fontSize:12, fontWeight:600, cursor:'pointer' }}>
+                        background: 'var(--primary)', color: 'var(--on-primary)', fontSize:12, fontWeight:600, cursor:'pointer' }}>
                       + Add
                     </button>
                   </div>
